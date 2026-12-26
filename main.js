@@ -1,7 +1,7 @@
 'use strict';
 require('./lib/logs').init();
 const path = require('path');
-const { app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage, session, net: enet } = require('electron');
+const { globalShortcut, desktopCapturer, screen, app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage, session, net: enet } = require('electron');
 const { net } = require('./lib/util');
 const { appDataDir } = require('./lib/system');
 const info = require('./lib/appinfo');
@@ -9,6 +9,8 @@ const { startServer } = require('./server');
 const xproxy = require('./lib/xproxy');
 app.setPath('userData', path.join(appDataDir(), 'electron'));
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+// Wayland: без этого общие горячие клавиши (F10) не работают
+if (process.platform === 'linux') app.commandLine.appendSwitch('enable-features', 'GlobalShortcutsPortal');
 
 // DevTools только при запуске из исходников (npm start) или с WTL_DEV=1; в обычной установке их нет
 const DEV = !app.isPackaged || process.env.WTL_DEV === '1';
@@ -97,7 +99,30 @@ async function main() {
     guest.setWindowOpenHandler(({ url: to }) => { if (to.startsWith('https:')) shell.openExternal(to); return { action: 'deny' }; });
   });
 
-  ipcMain.on('bg-music', (_e, on) => { try { win.webContents.setBackgroundThrottling(!on); } catch { /* окно закрыто */ } });
+  // в фоне окно не притормаживаем, пока нужна музыка или запись повтора
+  let bgMusic = false;
+  let replay = false;
+  const throttle = () => { try { win.webContents.setBackgroundThrottling(!(bgMusic || replay)); } catch { /* окно закрыто */ } };
+  ipcMain.on('bg-music', (_e, on) => { bgMusic = on; throttle(); });
+
+  // повтор на F10: клавиша занята только пока запись включена
+  win.webContents.session.setDisplayMediaRequestHandler(async (request, done) => {
+    try {
+      if (!replay || !request.securityOrigin.startsWith(new URL(url).origin)) return done({});
+      const sources = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 } });
+      const main = String(screen.getPrimaryDisplay().id);
+      const video = sources.find((x) => x.display_id === main) || sources[0];
+      // звук системы Electron умеет захватывать только в Windows
+      done(video ? { video, ...(process.platform === 'win32' && { audio: 'loopback' }) } : {});
+    } catch { done({}); }
+  });
+  ipcMain.handle('replay-mode', (_e, on) => {
+    replay = Boolean(on);
+    throttle();
+    globalShortcut.unregister('F10');
+    return !replay || globalShortcut.register('F10', () => win.webContents.send('replay-key'));
+  });
+  ipcMain.on('replay-begin', () => win.webContents.executeJavaScript('window.Replay && window.Replay.begin()', true).catch(() => {}));
   ipcMain.handle('cross-proxy', (_e, rule) => setCrossProxy(String(rule || '').trim()));
   ipcMain.on('win', (_e, what) => {
     if (what === 'minimize') win.minimize();

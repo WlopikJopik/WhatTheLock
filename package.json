@@ -1,7 +1,7 @@
 {
   "name": "whatthelock",
   "productName": "WhatTheLock",
-  "version": "3.20.0",
+  "version": "3.25.0",
   "description": "Патчноуты, мета, новости и моды для Deadlock",
   "author": {
     "name": "WlopikJopik",
@@ -178,6 +178,7 @@
   "dependencies": {
     "7zip-bin": "^5.2.0",
     "entities": "^4.5.0",
+    "webm-muxer": "^5.1.4",
     "yauzl": "^3.4.0"
   },
   "devDependencies": {

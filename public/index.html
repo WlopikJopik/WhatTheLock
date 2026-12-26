@@ -185,6 +185,7 @@
         <form id="p-form" class="row" style="justify-content:flex-start;margin:12px 0"><div class="search pwide"><input id="p-query" data-i18n-ph="pPh" placeholder="Впишите здесь свой SteamId или ваш никнейм например: Kamraya" autocomplete="off" maxlength="200"><button class="pill pri" type="submit" style="padding:8px 14px" data-i18n="find">Найти</button></div></form>
         <div class="note" data-i18n="pDelay">Статистика появляется не сразу примерно время ожидания 2-3 часа возможно день</div>
         <div class="panel" id="ach-panel"><div class="th-row"><h3 data-i18n="achH">Достижения</h3><span class="meta" id="ach-count" style="margin:0"></span></div><div class="agrid" id="ach-grid"></div></div>
+        <div id="p-replays"></div>
         <div id="p-favs"></div>
         <div id="p-out"></div>
       </div></section>
@@ -204,6 +205,7 @@
           </div>
           <h3 style="margin:14px 0 0" data-i18n="themeHeroes">Темы героев</h3>
           <div class="meta" data-i18n="themeHeroesSub" style="margin:2px 0 0">Своё оформление и музыка героя</div>
+          <div class="note" data-i18n="themeHeroesWarn" style="margin-top:8px">⚠ Качество звука в темах героев может быть плохим</div>
           <div class="tgrid" id="hgrid" role="group">
             <button type="button" class="tcard" data-theme-btn="hero-shiv"><span class="sw3 hsw" style="--c1:#9b1327;--c2:#12080a"><i style="background:#ff4d5e"></i></span><span>Shiv</span></button>
             <button type="button" class="tcard" data-theme-btn="hero-drifter"><span class="sw3 hsw" style="--c1:#6e140f;--c2:#0d0607"><i style="background:#e0533a"></i></span><span>Drifter</span></button>
@@ -232,6 +234,7 @@
             <div class="meta" id="cust-msg" style="margin:6px 0 0"></div>
           </div>
         </div>
+        <div class="panel" id="rep-panel"></div>
         <div class="panel" id="upd-panel">
           <h3 data-i18n="updH">Обновления</h3>
           <div class="setrow"><div><span id="upd-line">…</span><small id="upd-sub"></small></div><div class="row" style="margin:0"><button type="button" class="pill" id="upd-check" data-i18n="updCheck">Проверить</button><button type="button" class="pill pri" id="upd-go" hidden data-i18n="updNow">Обновить</button></div></div>
@@ -336,6 +339,8 @@
 <script src="forest.js"></script>
 <script src="guides.js"></script>
 <script src="sleep.js"></script>
+<script src="webm-muxer.js"></script>
 <script src="rpc.js"></script>
 <script src="heroart.js"></script>
+<script src="replay.js"></script>
 </body></html>

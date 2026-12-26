@@ -13,6 +13,7 @@ const install = require('./lib/install');
 const backup = require('./lib/backup');
 const doctor = require('./lib/doctor');
 const music = require('./lib/music');
+const replays = require('./lib/replays');
 const game = require('./lib/game');
 const discord = require('./lib/discord');
 const rpc = discord.createManager();
@@ -73,6 +74,7 @@ const STATIC = {
   '/jolly.js': ['jolly.js', 'text/javascript'],
   '/herothemes.js': ['herothemes.js', 'text/javascript'],
   '/heroart.js': ['heroart.js', 'text/javascript'],
+  '/replay.js': ['replay.js', 'text/javascript'],
   '/herothemes.css': ['herothemes.css', 'text/css'],
   '/tldr.js.map': null,
 };
@@ -111,6 +113,8 @@ const GET = {
   '/api/player': (q) => profile.stats(Number(q.get('id'))),
   '/api/music': (q) => music.list(q.get('theme')),
   '/api/open-music': async () => { music.dir('winter'); await net.openPath(music.dir()); return ok; },
+  '/api/replays': () => replays.list(),
+  '/api/open-replays': async () => { await net.openPath(replays.dir()); return ok; },
   '/api/music-bundled': () => ({ items: music.bundledList() }),
   '/api/open-logs': async () => { await net.openPath(logs.dir()); return ok; },
   '/api/presets': () => ({ items: presets.list() }),
@@ -195,6 +199,7 @@ const GET = {
 const POST = {
   '/api/update-download': () => updater.download(),
   '/api/update-install': () => updater.install(),
+  '/api/replay-delete': (b) => replays.remove(String(b.name || '')),
   '/api/music-install': (b) => music.installBundled(b.names),
   '/api/logs-collect': () => logs.collect(),
   '/api/log': (b) => { logs.fromRenderer(b.level, b.text); return ok; },
@@ -222,15 +227,15 @@ const POST = {
   '/api/gameinfo-restore': () => install.restoreGameinfo(),
 };
 
-function readBody(req) {
+function readBody(req, limit = 1 << 20) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
     req.on('data', (c) => {
       size += c.length;
-      if (size > 1 << 20) { reject(new Error('слишком большой запрос')); req.destroy(); } else chunks.push(c);
+      if (size > limit) { reject(new Error('слишком большой запрос')); req.destroy(); } else chunks.push(c);
     });
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('end', () => resolve(Buffer.concat(chunks)));
     req.on('error', reject);
   });
 }
@@ -248,6 +253,11 @@ async function handle(req, res) {
         if (file === 'index.html') body = body.replace('__WTL_TOKEN__', TOKEN);
         return send(res, 200, body, type);
       }
+      if (u.pathname === '/webm-muxer.js') return serveFile(req, res, require.resolve('webm-muxer'), 'text/javascript');
+      if (u.pathname === '/replay') {
+        const file = replays.file(u.searchParams.get('name') || '');
+        return file ? serveFile(req, res, file, 'video/webm') : send(res, 404, 'not found', 'text/plain');
+      }
       if (u.pathname === '/music') return music.serve(req, res, u.searchParams);
       if (u.pathname === '/forest.webm') return serveFile(req, res, path.join(PUBLIC, 'forest.webm'), 'video/webm');
       if (u.pathname === '/jolly.webm') return serveFile(req, res, path.join(PUBLIC, 'jolly.webm'), 'video/webm');
@@ -258,8 +268,10 @@ async function handle(req, res) {
     }
     if (req.method === 'POST') {
       if (req.headers['x-wtl-token'] !== TOKEN) return json(res, 403, { error: 'forbidden' });
+      // повтор приходит видеофайлом, а не JSON
+      if (u.pathname === '/api/replay-save') return json(res, 200, replays.save(await readBody(req, 200 * 1024 * 1024)));
       if (!Object.hasOwn(POST, u.pathname)) return send(res, 404, 'not found', 'text/plain');
-      return json(res, 200, await POST[u.pathname](JSON.parse((await readBody(req)) || '{}')));
+      return json(res, 200, await POST[u.pathname](JSON.parse(String(await readBody(req)) || '{}')));
     }
     return send(res, 405, 'method not allowed', 'text/plain');
   } catch (e) {
