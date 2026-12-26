@@ -162,7 +162,7 @@ const Music = (() => {
   // свои песни = всё, чего нет во встроенном плейлисте (для достижения «Меломан»)
   let bundledNames = null;
   async function checkOwnSongs() {
-    if (!tracks.length) return;
+    if (!tracks.length || HeroThemes.byTheme(Theme.name)) return; // песни тем героев — не «свои»
     try {
       if (!bundledNames) bundledNames = new Set(((await (await fetch('/api/music-bundled')).json()).items || []).map((x) => x.name));
     } catch (e) { return; }
@@ -250,7 +250,7 @@ const Music = (() => {
       winter: ['#ffffff', '#8fdcff', '#2f86d6', '#7fd4ff'],
       light: ['#b79cff', '#7c4ae8', '#3b3fc4', '#7c4ae8'],
       deadlock: ['#ffe2b0', '#f0a23a', '#9a5a14', '#f0a23a'],
-    }[Theme.name] || (Theme.name === 'custom' ? customPal() : ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6']);
+    }[Theme.name] || HeroThemes.byTheme(Theme.name)?.eq || (Theme.name === 'custom' ? customPal() : ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6']);
     const grad = g.createLinearGradient(0, h - size, 0, h);
     grad.addColorStop(0, pal[0]);
     grad.addColorStop(0.5, pal[1]);
@@ -350,6 +350,20 @@ const Music = (() => {
     } catch (e) { box.querySelector('.sbody').insertAdjacentHTML('beforeend', `<div class="err" style="margin-top:8px">${esc(e.message)}</div>`); }
   }
 
+  // Выбрали тему героя: включаем его песню. Если громкость на нуле, поднимаем, иначе «тишина».
+  // Только по щелчку: при запуске лаунчера громкость и пауза остаются как были.
+  function pickTheme(name) {
+    const hero = HeroThemes.byTheme(name);
+    if (!hero && !HeroThemes.byTheme(lastTheme)) return; // обычные темы не трогают выбранный вручную файл
+    picked = false;
+    if (!hero) return;
+    ensureAudio();
+    if (!volume) setVolume(40);
+    playing = true;
+    if (hasMusic()) sync();
+  }
+  let lastTheme = Theme.name;
+
   function init(translate) {
     t = translate;
     document.getElementById('m-play').addEventListener('click', toggle);
@@ -369,7 +383,12 @@ const Music = (() => {
     const wake = () => { if (playing) sync(); };
     addEventListener('pointerdown', wake, { once: true, capture: true });
     document.addEventListener('visibilitychange', sync);
-    addEventListener('wtl-theme', () => { label(); loadFolder(); });
+    addEventListener('wtl-theme', () => { label(); loadFolder(); lastTheme = Theme.name; });
+    // в фазе перехвата: должно сработать раньше, чем Theme переключит тему
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-theme-btn]');
+      if (b) pickTheme(b.dataset.themeBtn);
+    }, true);
     addEventListener('focus', loadFolder); // подхватываем новые файлы без перезапуска
     document.getElementById('songs-add').addEventListener('click', installSongs);
     document.getElementById('songs-folder').addEventListener('click', () => fetch('/api/open-music'));

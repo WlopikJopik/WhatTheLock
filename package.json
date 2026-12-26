@@ -65,6 +65,13 @@
     },
     "extraResources": [
       {
+        "from": "heromusic",
+        "to": "heromusic",
+        "filter": [
+          "**/*.opus"
+        ]
+      },
+      {
         "from": "JamTracks",
         "to": "playlist",
         "filter": [

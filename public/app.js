@@ -89,6 +89,7 @@ async function loadHeroes(){
     const pick=[...S.heroes.filter(h=>h.image),...S.heroes.filter(h=>!h.image)].slice(0,7);const rest=Math.max(0,S.heroes.length-pick.length);
     $('#avrow').innerHTML=pick.map(h=>`<div class="avt" style="cursor:pointer" title="${esc(h.name)}" data-n="${esc(h.name)}" onclick="openHero(this.dataset.n)">${h.image?`<img src="${esc(h.image)}" alt="" onerror="this.parentNode.textContent='${esc(h.name[0])}'">`:esc(h.name[0])}</div>`).join('')+(rest?`<div class="avt more">+${rest}</div>`:'');
     if(typeof Favs!=='undefined')Favs.render();
+    dispatchEvent(new Event('wtl-heroes'));
   }catch(e){apiDot(false);$('#herr').textContent=t('connErrPrefix')+e.message}
 }
 function refreshAll(){fetch('/api/refresh').finally(()=>{S.meta=null;loadHeroes();if($('#v-heroes').classList.contains('on'))loadMeta()})}

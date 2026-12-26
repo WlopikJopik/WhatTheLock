@@ -1,5 +1,5 @@
 'use strict';
-// Переключатель темы и снегопад
+// Переключатель темы и снегопад. Список тем героев — herothemes.js
 const Theme = (() => {
   const root = document.documentElement;
   const canvas = document.getElementById('snow');
@@ -8,7 +8,7 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom'];
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', ...HeroThemes.LIST.map((h) => h.theme)];
   const SPACE_FAMILY = ['space', 'dos', 'dosforest'];
   const NO_GLASS = ['dos', 'dosforest', 'deadlock']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
   let glass = false;
@@ -66,7 +66,10 @@ const Theme = (() => {
   function set(name) {
     current = NAMES.includes(name) ? name : 'normal';
     // «DOS лес» — это DOS-тема с другим фоном: оформление общее, фон рисует FX
-    root.dataset.theme = current === 'dosforest' ? 'dos' : current;
+    // темы героев — тоже одна тема оформления («hero»), герой задаётся отдельным атрибутом
+    const hero = HeroThemes.byTheme(current);
+    root.dataset.theme = hero ? 'hero' : current === 'dosforest' ? 'dos' : current;
+    if (hero) root.dataset.hero = hero.id; else delete root.dataset.hero;
     if (current === 'dosforest') root.dataset.bg = 'forest'; else delete root.dataset.bg;
     if (current === 'custom') CustomTheme.apply(CustomTheme.load()); else CustomTheme.clear();
     try { localStorage.setItem('wtl_theme', current); } catch (e) {}

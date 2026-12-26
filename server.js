@@ -71,6 +71,9 @@ const STATIC = {
   '/sleep.js': ['sleep.js', 'text/javascript'],
   '/rpc.js': ['rpc.js', 'text/javascript'],
   '/jolly.js': ['jolly.js', 'text/javascript'],
+  '/herothemes.js': ['herothemes.js', 'text/javascript'],
+  '/heroart.js': ['heroart.js', 'text/javascript'],
+  '/herothemes.css': ['herothemes.css', 'text/css'],
   '/tldr.js.map': null,
 };
 delete STATIC['/tldr.js.map'];

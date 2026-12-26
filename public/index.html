@@ -2,8 +2,9 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="wtl-token" content="__WTL_TOKEN__">
 <script src="customtheme.js"></script>
+<script src="herothemes.js"></script>
 <script>try{var u=navigator.userAgent;document.documentElement.dataset.os=/Linux/.test(u)&&!/Android/.test(u)?"linux":/Windows/.test(u)?"win":/Mac/.test(u)?"mac":"other"}catch(e){}</script>
-<script>try{var th=localStorage.getItem("wtl_theme");if(["light","deadlock","winter","custom","amoled","space","dos"].indexOf(th)>-1){document.documentElement.dataset.theme=th;if(th==="custom")CustomTheme.apply(CustomTheme.load())}if(localStorage.getItem("wtl_glass")==="1"&&["normal","light","winter","custom","amoled"].indexOf(th||"normal")>-1)document.documentElement.dataset.glass="1"}catch(e){}</script>
+<script>try{var th=localStorage.getItem("wtl_theme"),hr=HeroThemes.byTheme(th);if(hr){document.documentElement.dataset.theme="hero";document.documentElement.dataset.hero=hr.id}if(["light","deadlock","winter","custom","amoled","space","dos"].indexOf(th)>-1){document.documentElement.dataset.theme=th;if(th==="custom")CustomTheme.apply(CustomTheme.load())}if(localStorage.getItem("wtl_glass")==="1"&&(hr||["normal","light","winter","custom","amoled"].indexOf(th||"normal")>-1))document.documentElement.dataset.glass="1"}catch(e){}</script>
 <title>WhatTheLock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +13,7 @@
 <link href="winter.css" rel="stylesheet">
 <link href="extra.css" rel="stylesheet">
 <link href="themes3.css" rel="stylesheet">
+<link href="herothemes.css" rel="stylesheet">
 </head><body>
 <canvas id="forest" aria-hidden="true"></canvas><video id="forestv" muted loop playsinline preload="none" aria-hidden="true"></video><div id="forestlogo" aria-hidden="true">WTL</div><canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -75,7 +77,7 @@
           <div class="av" id="avrow"></div>
         </div>
         <div class="card c2">
-          <div class="art2"><svg viewBox="0 0 250 250" width="250" height="250"><defs>
+          <div class="art2"><img id="heroart" alt=""><svg viewBox="0 0 250 250" width="250" height="250"><defs>
             <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ddff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
             <filter id="bl"><feGaussianBlur stdDeviation="9"/></filter></defs>
             <polygon points="125,14 222,70 222,180 125,236 28,180 28,70" fill="#a58bff" opacity=".45" filter="url(#bl)"/>
@@ -200,6 +202,18 @@
             <button type="button" class="tcard" data-theme-btn="space"><span class="sw3" style="background:#070a1f"><i style="background:#8fa8ff"></i><b style="background:#fff"></b></span><span data-i18n="themeSpace">Космос</span></button>
             <button type="button" class="tcard" data-theme-btn="custom"><span class="sw3" id="cust-sw" style="background:#101a22"><i style="background:#2dd4bf"></i><b style="background:#0d9488"></b></span><span data-i18n="themeCustom">Кастом тема</span></button>
           </div>
+          <h3 style="margin:14px 0 0" data-i18n="themeHeroes">Темы героев</h3>
+          <div class="meta" data-i18n="themeHeroesSub" style="margin:2px 0 0">Своё оформление и музыка героя</div>
+          <div class="tgrid" id="hgrid" role="group">
+            <button type="button" class="tcard" data-theme-btn="hero-shiv"><span class="sw3 hsw" style="--c1:#9b1327;--c2:#12080a"><i style="background:#ff4d5e"></i></span><span>Shiv</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-drifter"><span class="sw3 hsw" style="--c1:#6e140f;--c2:#0d0607"><i style="background:#e0533a"></i></span><span>Drifter</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-seven"><span class="sw3 hsw" style="--c1:#4a3df0;--c2:#070a18"><i style="background:#59d4ff"></i></span><span>Seven</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-graves"><span class="sw3 hsw" style="--c1:#1d6b52;--c2:#07100d"><i style="background:#6ee7a0"></i></span><span>Graves</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-silver"><span class="sw3 hsw" style="--c1:#4f5c85;--c2:#0b0e17"><i style="background:#c4d0e8"></i></span><span>Silver</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-venator"><span class="sw3 hsw" style="--c1:#8a5a14;--c2:#110d07"><i style="background:#e8bc55"></i></span><span>Venator</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-victor"><span class="sw3 hsw" style="--c1:#3f6b12;--c2:#0b1008"><i style="background:#b6e33a"></i></span><span>Victor</span></button>
+            <button type="button" class="tcard" data-theme-btn="hero-vindicta"><span class="sw3 hsw" style="--c1:#23708c;--c2:#0d0915"><i style="background:#b07cff"></i></span><span>Vindicta</span></button>
+          </div>
           <div id="ttypes" hidden>
             <h3 style="margin:14px 0 0" data-i18n="themeTypes">Типы</h3>
             <div class="tgrid" role="group">
@@ -323,4 +337,5 @@
 <script src="guides.js"></script>
 <script src="sleep.js"></script>
 <script src="rpc.js"></script>
+<script src="heroart.js"></script>
 </body></html>
