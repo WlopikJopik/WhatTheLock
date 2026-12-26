@@ -6,7 +6,7 @@ const HeroThemes = (() => {
   const LIST = [
     { id: 'shiv', name: 'Shiv', eq: ['#ffe3e3', '#ff4d5e', '#7a0f1d', '#ff2e44'] },
     { id: 'drifter', name: 'Drifter', eq: ['#ffd9cf', '#d9462f', '#4a0d0a', '#ff5a36'] },
-    { id: 'seven', name: 'Seven', eq: ['#f0fbff', '#59d4ff', '#4a3df0', '#6fe0ff'] },
+    { id: 'seven', name: 'Seven', eq: ['#fffbe0', '#ffd60a', '#a87b00', '#ffe347'] },
     { id: 'graves', name: 'Graves', eq: ['#eafff0', '#6ee7a0', '#1d6b52', '#7dffb0'] },
     { id: 'silver', name: 'Silver', eq: ['#ffffff', '#c4d0e8', '#5b6890', '#dce6ff'] },
     { id: 'venator', name: 'Venator', eq: ['#fff6d8', '#e8bc55', '#8a5a14', '#ffd873'] },
