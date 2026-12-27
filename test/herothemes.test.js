@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
 test('темы героев: у каждой есть песня, палитра и карточка', () => {
-  assert.deepEqual(HeroThemes.LIST.map((h) => h.id), ['shiv', 'drifter', 'seven', 'graves', 'silver', 'venator', 'victor', 'vindicta']);
+  assert.deepEqual(HeroThemes.LIST.map((h) => h.id), ['shiv', 'drifter', 'seven', 'graves', 'silver', 'venator', 'victor', 'vindicta', 'rem']);
   const css = read('public/herothemes.css');
   const html = read('public/index.html');
   for (const h of HeroThemes.LIST) {

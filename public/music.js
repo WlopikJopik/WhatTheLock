@@ -250,6 +250,7 @@ const Music = (() => {
       winter: ['#ffffff', '#8fdcff', '#2f86d6', '#7fd4ff'],
       light: ['#b79cff', '#7c4ae8', '#3b3fc4', '#7c4ae8'],
       deadlock: ['#ffe2b0', '#f0a23a', '#9a5a14', '#f0a23a'],
+      material: ['--m3p', '--m3p', '--m3c', '--m3p'].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#d0bcff'),
     }[Theme.name] || HeroThemes.byTheme(Theme.name)?.eq || (Theme.name === 'custom' ? customPal() : ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6']);
     const grad = g.createLinearGradient(0, h - size, 0, h);
     grad.addColorStop(0, pal[0]);

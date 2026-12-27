@@ -106,6 +106,7 @@ const Presets = (() => {
         ${tags ? `<div class="itile-tags">${tags}</div>` : ''}
         <div class="itile-act">
           ${m.url ? `<button type="button" class="pill sm" data-act="page" data-u="${esc(m.url)}">${esc(t('presetPage'))}</button>` : ''}
+          <button type="button" class="pill sm" data-act="look">${esc(t('insBtn'))}</button>
           <button type="button" class="pill sm" data-act="toggle">${esc(t(m.disabled ? 'instOn' : 'instOff'))}</button>
           <button type="button" class="pill sm${m.update ? ' pri' : ''}" data-act="update">${esc(t('instUpdate'))}</button>
           <button type="button" class="pill sm" data-act="del">${esc(t('uninstall'))}</button>
@@ -178,6 +179,10 @@ const Presets = (() => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'page') return openExt(b.dataset.u);
+    if (b.dataset.act === 'look') {
+      const m = list[Number(b.closest('[data-i]').dataset.i)];
+      return Inspect.open({ installed: true, id: m.id, file: m.file });
+    }
     if (b.dataset.act === 'bk-restore' || b.dataset.act === 'bk-del') {
       if (!arm(b)) return;
       b.disabled = true;

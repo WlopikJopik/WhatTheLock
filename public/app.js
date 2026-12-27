@@ -89,7 +89,7 @@ async function loadHeroes(){
     const pick=[...S.heroes.filter(h=>h.image),...S.heroes.filter(h=>!h.image)].slice(0,7);const rest=Math.max(0,S.heroes.length-pick.length);
     $('#avrow').innerHTML=pick.map(h=>`<div class="avt" style="cursor:pointer" title="${esc(h.name)}" data-n="${esc(h.name)}" onclick="openHero(this.dataset.n)">${h.image?`<img src="${esc(h.image)}" alt="" onerror="this.parentNode.textContent='${esc(h.name[0])}'">`:esc(h.name[0])}</div>`).join('')+(rest?`<div class="avt more">+${rest}</div>`:'');
     if(typeof Favs!=='undefined')Favs.render();
-    dispatchEvent(new Event('wtl-heroes'));
+
   }catch(e){apiDot(false);$('#herr').textContent=t('connErrPrefix')+e.message}
 }
 function refreshAll(){fetch('/api/refresh').finally(()=>{S.meta=null;loadHeroes();if($('#v-heroes').classList.contains('on'))loadMeta()})}
@@ -229,7 +229,7 @@ async function openMod(id){
     <div class="meta">${esc(m.author)}${m.category?' · '+esc(m.category):''}${m.version?' · v'+esc(m.version):''} · ♥ ${fmtN(m.likes)} · 👁 ${fmtN(m.views)}${m.downloads?' · ⬇ '+fmtN(m.downloads):''}<br>${esc(t('added',fmtTs(m.added)))}${m.modified?', '+esc(t('updated',fmtTs(m.modified))):''}</div>
     ${m.text?`<div class="desc">${esc(m.text)}</div>`:''}
     <h3 style="margin-top:14px">${esc(t('filesH3'))}</h3>
-    ${m.files.length?m.files.map((f,i)=>`<div class="frow"><label class="fchk">${multi&&f.url?`<input type="checkbox" class="fsel" value="${i}" onchange="fileSel()">`:''}<span>${esc(f.name)}${have.has(m.id+'|'+f.name)?` <span class="ntag mine" style="color:var(--up)">${esc(t('installedTag'))}</span>`:''}<br><small>${fmtSize(f.size)}${f.downloads?' · ⬇ '+fmtN(f.downloads):''}</small></span></label><div class="row" style="margin:0"><button class="pill pri" onclick="askInstall(${i})">${esc(t('installBtn'))}</button><button class="pill" data-u="${esc(f.url||m.url)}" onclick="openExt(this.dataset.u)">${esc(t('dlBrowser'))}</button></div></div>`).join(''):`<div class="meta">${esc(t('noFiles'))}</div>`}
+    ${m.files.length?m.files.map((f,i)=>`<div class="frow"><label class="fchk">${multi&&f.url?`<input type="checkbox" class="fsel" value="${i}" onchange="fileSel()">`:''}<span>${esc(f.name)}${have.has(m.id+'|'+f.name)?` <span class="ntag mine" style="color:var(--up)">${esc(t('installedTag'))}</span>`:''}<br><small>${fmtSize(f.size)}${f.downloads?' · ⬇ '+fmtN(f.downloads):''}</small></span></label><div class="row" style="margin:0"><button class="pill" onclick="Inspect.open({id:${m.id},idx:${i}})">${esc(t('insBtn'))}</button><button class="pill pri" onclick="askInstall(${i})">${esc(t('installBtn'))}</button><button class="pill" data-u="${esc(f.url||m.url)}" onclick="openExt(this.dataset.u)">${esc(t('dlBrowser'))}</button></div></div>`).join(''):`<div class="meta">${esc(t('noFiles'))}</div>`}
     ${multi?`<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="pill pri" id="inst-sel" disabled onclick="installSelected()">${esc(t('installSel'))}</button><button class="pill" onclick="installAllFiles()">${esc(t('installAll'))}</button></div><div class="meta" style="margin:4px 0 10px">${esc(t('multiHint'))}</div>`:''}
     <div class="row" style="justify-content:flex-start"><button class="pill pri" data-u="${esc(m.url)}" onclick="openExt(this.dataset.u)">${esc(t('openGB'))}</button></div>`;
     $('#mbody .th')?.addEventListener('click',e=>{const t2=e.target.closest('img');if(!t2)return;$('#gmain').src=t2.dataset.f;$('#mbody .th img.on')?.classList.remove('on');t2.classList.add('on')});

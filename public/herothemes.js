@@ -12,6 +12,7 @@ const HeroThemes = (() => {
     { id: 'venator', name: 'Venator', eq: ['#fff6d8', '#e8bc55', '#8a5a14', '#ffd873'] },
     { id: 'victor', name: 'Victor', eq: ['#f7ffd6', '#b6e33a', '#3f6b12', '#cbff4d'] },
     { id: 'vindicta', name: 'Vindicta', eq: ['#f1e6ff', '#b07cff', '#2f8fae', '#a96bff'] },
+    { id: 'rem', name: 'Rem', eq: ['#fff0d6', '#f5b971', '#7b8cde', '#f5b971'] },
   ].map((h) => ({ ...h, theme: PREFIX + h.id, file: h.id + '.opus', track: h.name + '’s Theme' }));
 
   // 'hero-shiv' → запись героя; для обычных тем — null

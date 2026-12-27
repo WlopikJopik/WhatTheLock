@@ -44,7 +44,7 @@ Object.assign(I18N.ru, {
   contactTpl: 'Привет! У меня какая-то ошибка «%s», сейчас приложу логи', contactCopyMsg: 'Скопировать сообщение',
   contactNote: 'Нажми «Собрать», затем прикрепи файл отчёта из открывшейся папки к сообщению.',
 
-  creditsBtn: 'Кредиты', crPlaylist: 'Встроенный плейлист', crAnd: 'и', crGame: 'Игра', crGameFor: 'за создание Deadlock', crDev: 'Разработка', crTester: 'Тестирование',
+  creditsBtn: 'Кредиты', crPlaylist: 'Встроенный плейлист', crHeroMusic: 'Музыка героев и новых тем', m3Sub: 'Цвет Material 3', m3Light: 'Светлая', crAnd: 'и', crGame: 'Игра', crGameFor: 'за создание Deadlock', crDev: 'Разработка', crTester: 'Тестирование',
 
   eqH: 'Вид эквалайзера', eqSub: 'Что танцует под музыку на главной странице', eqLock: 'Замок', eqBars: 'Палочки',
 
@@ -114,7 +114,7 @@ Object.assign(I18N.en, {
   contactTpl: 'Hi! I have some kind of error “%s”, attaching the logs now', contactCopyMsg: 'Copy message',
   contactNote: 'Press “Collect”, then attach the report file from the folder that opens.',
 
-  creditsBtn: 'Credits', crPlaylist: 'Built-in playlist', crAnd: 'and', crGame: 'Game', crGameFor: 'for creating Deadlock', crDev: 'Development', crTester: 'Testing',
+  creditsBtn: 'Credits', crPlaylist: 'Built-in playlist', crHeroMusic: 'Music for hero and new themes', m3Sub: 'Material 3 color', m3Light: 'Light', crAnd: 'and', crGame: 'Game', crGameFor: 'for creating Deadlock', crDev: 'Development', crTester: 'Testing',
 
   eqH: 'Equalizer look', eqSub: 'What dances to the music on the home page', eqLock: 'Lock', eqBars: 'Bars',
 

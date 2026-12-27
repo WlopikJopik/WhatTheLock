@@ -26,6 +26,7 @@ const news = require('./lib/news');
 const xproxy = require('./lib/xproxy');
 const logs = require('./lib/logs');
 const presets = require('./lib/presets');
+const inspect = require('./lib/inspect');
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
 const FIXED_PORT = 47321; // фиксированный порт, чтобы localStorage жил между запусками
@@ -75,6 +76,10 @@ const STATIC = {
   '/herothemes.js': ['herothemes.js', 'text/javascript'],
   '/heroart.js': ['heroart.js', 'text/javascript'],
   '/replay.js': ['replay.js', 'text/javascript'],
+  '/inspect.js': ['inspect.js', 'text/javascript'],
+  '/material.js': ['material.js', 'text/javascript'],
+  '/material.css': ['material.css', 'text/css'],
+  '/vendor/model-viewer.min.js': ['vendor/model-viewer.min.js', 'text/javascript'],
   '/herothemes.css': ['herothemes.css', 'text/css'],
   '/tldr.js.map': null,
 };
@@ -187,6 +192,8 @@ const GET = {
   },
   '/api/doctor-scan': () => doctor.scan(),
   '/api/addons-status': () => install.status(),
+  '/api/inspect': (q) => inspect.status(q.get('k') || ''),
+  '/api/s2v': () => inspect.toolStatus(),
   '/api/job': (q) => install.jobPublic(q.get('id') || ''),
   '/api/open-addons': async () => {
     const { addons } = install.gamePaths();
@@ -221,6 +228,9 @@ const POST = {
   '/api/mod-orphan-remove': (b) => install.removeOrphan(String(b.name || '')),
   '/api/mod-uninstall': (b) => install.uninstall(Number(b.id) || 0, typeof b.file === 'string' ? b.file : ''),
   '/api/downloads-clear': () => install.clearFinished(),
+  '/api/inspect-start': (b) => inspect.start({ id: Number(b.id) || 0, idx: Number(b.idx) || 0, installed: Boolean(b.installed), file: typeof b.file === 'string' ? b.file : '' }),
+  '/api/inspect-view': (b) => inspect.convert(String(b.k || ''), Number(b.n) || 0),
+  '/api/s2v-install': () => inspect.toolInstall(),
   '/api/fps-apply': (b) => fps.apply(b.lines),
   '/api/fps-remove': () => fps.remove(),
   '/api/addons-patch': () => install.patchAddons(),
@@ -253,7 +263,16 @@ async function handle(req, res) {
         if (file === 'index.html') body = body.replace('__WTL_TOKEN__', TOKEN);
         return send(res, 200, body, type);
       }
+      const art = u.pathname.match(/^\/art\/([a-z_]+)\.webp$/);
+      if (art) {
+        const f = path.join(PUBLIC, 'art', art[1] + '.webp');
+        return fs.existsSync(f) ? serveFile(req, res, f, 'image/webp') : send(res, 404, 'not found', 'text/plain');
+      }
       if (u.pathname === '/webm-muxer.js') return serveFile(req, res, require.resolve('webm-muxer'), 'text/javascript');
+      if (u.pathname === '/api/inspect-file') {
+        const f = await inspect.file(u.searchParams.get('k') || '', Number(u.searchParams.get('n')) || 0);
+        return serveFile(req, res, f, f.endsWith('.glb') ? 'model/gltf-binary' : 'image/png');
+      }
       if (u.pathname === '/replay') {
         const file = replays.file(u.searchParams.get('name') || '');
         return file ? serveFile(req, res, file, 'video/webm') : send(res, 404, 'not found', 'text/plain');

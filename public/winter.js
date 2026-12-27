@@ -8,9 +8,9 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', ...HeroThemes.LIST.map((h) => h.theme)];
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', 'material', ...HeroThemes.LIST.map((h) => h.theme)];
   const SPACE_FAMILY = ['space', 'dos', 'dosforest'];
-  const NO_GLASS = ['dos', 'dosforest', 'deadlock']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
+  const NO_GLASS = ['dos', 'dosforest', 'deadlock', 'material']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
   let glass = false;
   try { glass = localStorage.getItem('wtl_glass') === '1'; } catch (e) {}
   let current = 'normal';
