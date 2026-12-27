@@ -78,6 +78,7 @@ const STATIC = {
   '/replay.js': ['replay.js', 'text/javascript'],
   '/inspect.js': ['inspect.js', 'text/javascript'],
   '/material.js': ['material.js', 'text/javascript'],
+  '/rem.js': ['rem.js', 'text/javascript'],
   '/material.css': ['material.css', 'text/css'],
   '/vendor/model-viewer.min.js': ['vendor/model-viewer.min.js', 'text/javascript'],
   '/herothemes.css': ['herothemes.css', 'text/css'],
