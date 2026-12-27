@@ -1,6 +1,6 @@
 'use strict';
 // Дрём: крутящиеся звёзды на его теме и помощники, гуляющие по лаунчеру.
-// Картинку помощника можно выбрать свою; пока её нет, гуляют огоньки. Использует $, t, Theme
+// Картинку помощника можно выбрать свою. Использует $, t, Theme
 (() => {
   const rd = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const wr = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
@@ -36,10 +36,8 @@
   let last = 0;
 
   function skin(el) {
-    const pic = rd('wtl_helper_pic');
+    const pic = rd('wtl_helper_pic') || 'art/helper.webp';
     el.textContent = '';
-    el.classList.toggle('pic', Boolean(pic));
-    if (!pic) return;
     const img = document.createElement('img');
     img.alt = '';
     img.src = pic;
