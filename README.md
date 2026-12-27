@@ -68,7 +68,7 @@ WhatTheLock — маленькая программа для Windows и Linux, �
 
 ### Темы героев
 
-**Настройки → Тема → Темы героев:** Shiv, Drifter, Seven, Graves, Silver, Venator, Victor, Vindicta и Rem (Дрём). Фоном идут панорамы героев, у Silver под курсором появляется волк. Музыку для тем героев сделал Cranefly.
+**Настройки → Тема → Темы героев:** Shiv, Drifter, Seven, Graves, Silver, Venator, Victor, Vindicta и Rem (Дрём). Фоном идут панорамы героев, Silver иногда оборачивается волком. Музыку для тем героев сделал Cranefly.
 
 **Material 3** — тема в духе Pixel: четыре цвета на выбор и светлый вариант.
 

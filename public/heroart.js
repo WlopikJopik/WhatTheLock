@@ -7,17 +7,19 @@
   img.addEventListener('error', () => box.classList.remove('has-hero'));
   const art = (id) => `art/${id}.webp`;
 
+  const WOLF_CHANCE = 0.2; // с таким шансом вместо Silver выходит волк
+
   function paint() {
     const hero = HeroThemes.byTheme(Theme.name);
-    const src = hero ? art(hero.id) : '';
+    let src = hero ? art(hero.id) : '';
+    if (hero && hero.id === 'silver' && Math.random() < WOLF_CHANCE) src = art('silver_wolf');
     if (src !== (img.getAttribute('src') || '')) {
       box.classList.remove('has-hero');
       if (src) img.src = src; else img.removeAttribute('src');
     }
   }
-  // у Silver под курсором показывается волчья форма
-  img.addEventListener('mouseenter', () => { if (img.getAttribute('src') === art('silver')) img.src = art('silver_wolf'); });
-  img.addEventListener('mouseleave', () => { if (img.getAttribute('src') === art('silver_wolf')) img.src = art('silver'); });
+  // кубик бросается при запуске, выборе темы и каждом возврате на главную
+  document.querySelector('.nav[data-v="home"]').addEventListener('click', paint);
 
   for (const h of HeroThemes.LIST) {
     const sw = document.querySelector(`[data-theme-btn="${h.theme}"] .hsw`);
