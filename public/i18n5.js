@@ -44,7 +44,7 @@ Object.assign(I18N.ru, {
   contactTpl: 'Привет! У меня какая-то ошибка «%s», сейчас приложу логи', contactCopyMsg: 'Скопировать сообщение',
   contactNote: 'Нажми «Собрать», затем прикрепи файл отчёта из открывшейся папки к сообщению.',
 
-  creditsBtn: 'Кредиты', crPlaylist: 'Встроенный плейлист', crHeroMusic: 'Музыка героев и новых тем', m3Sub: 'Цвет Material 3', m3Light: 'Светлая', lhH: 'Помощники Дрёма', lhSub: 'Гуляют по низу лаунчера. По умолчанию включаются вместе с темой Rem', lhPic: 'Своя картинка', lhReset: 'Убрать картинку', lhBig: 'Картинка больше 1 МБ или не сохранилась', crAnd: 'и', crGame: 'Игра', crGameFor: 'за создание Deadlock', crDev: 'Разработка', crTester: 'Тестирование',
+  creditsBtn: 'Кредиты', crPlaylist: 'Встроенный плейлист', crHeroMusic: 'Музыка героев и новых тем', m3Sub: 'Цвет Material 3', m3Light: 'Светлая', phH: 'Телефон', phSub: 'Уведомления о матче по домашней сети Wi-Fi', phOpen: 'Открой на телефоне:', phNew: 'Получить код', phTest: 'Тестовое уведомление', phForget: 'Отключить телефоны', phCount: 'Подключено телефонов: ', phLeft: 'Код сгорит через, с: ', phErr: 'Не удалось открыть порт: ', phNoNet: 'ПК не подключён к сети', lhH: 'Помощники Дрёма', lhSub: 'Гуляют по низу лаунчера. По умолчанию включаются вместе с темой Rem', lhPic: 'Своя картинка', lhReset: 'Убрать картинку', lhBig: 'Картинка больше 1 МБ или не сохранилась', crAnd: 'и', crGame: 'Игра', crGameFor: 'за создание Deadlock', crDev: 'Разработка', crTester: 'Тестирование',
 
   eqH: 'Вид эквалайзера', eqSub: 'Что танцует под музыку на главной странице', eqLock: 'Замок', eqBars: 'Палочки',
 
@@ -114,7 +114,7 @@ Object.assign(I18N.en, {
   contactTpl: 'Hi! I have some kind of error “%s”, attaching the logs now', contactCopyMsg: 'Copy message',
   contactNote: 'Press “Collect”, then attach the report file from the folder that opens.',
 
-  creditsBtn: 'Credits', crPlaylist: 'Built-in playlist', crHeroMusic: 'Music for hero and new themes', m3Sub: 'Material 3 color', m3Light: 'Light', lhH: 'Rem’s helpers', lhSub: 'They walk along the bottom of the launcher. On by default with the Rem theme', lhPic: 'Own picture', lhReset: 'Remove picture', lhBig: 'Picture is over 1 MB or could not be saved', crAnd: 'and', crGame: 'Game', crGameFor: 'for creating Deadlock', crDev: 'Development', crTester: 'Testing',
+  creditsBtn: 'Credits', crPlaylist: 'Built-in playlist', crHeroMusic: 'Music for hero and new themes', m3Sub: 'Material 3 color', m3Light: 'Light', phH: 'Phone', phSub: 'Match notifications over your home Wi-Fi', phOpen: 'Open on your phone:', phNew: 'Get a code', phTest: 'Test notification', phForget: 'Unpair phones', phCount: 'Paired phones: ', phLeft: 'Code expires in, s: ', phErr: 'Could not open the port: ', phNoNet: 'The PC is not on a network', lhH: 'Rem’s helpers', lhSub: 'They walk along the bottom of the launcher. On by default with the Rem theme', lhPic: 'Own picture', lhReset: 'Remove picture', lhBig: 'Picture is over 1 MB or could not be saved', crAnd: 'and', crGame: 'Game', crGameFor: 'for creating Deadlock', crDev: 'Development', crTester: 'Testing',
 
   eqH: 'Equalizer look', eqSub: 'What dances to the music on the home page', eqLock: 'Lock', eqBars: 'Bars',
 

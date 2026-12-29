@@ -251,6 +251,15 @@
           <div class="setrow"><div><span data-i18n="lhH">Помощники Дрёма</span><small data-i18n="lhSub">Гуляют по низу лаунчера. По умолчанию включаются вместе с темой Rem</small><small id="lh-msg"></small></div>
             <div class="row" style="margin:0"><button type="button" class="pill" id="lh-pick" data-i18n="lhPic">Своя картинка</button><button type="button" class="pill" id="lh-reset" data-i18n="lhReset">Убрать картинку</button><input type="file" id="lh-file" accept="image/*" hidden><button class="sw" id="sw-helpers" type="button" aria-pressed="false"></button></div></div>
         </div>
+        <div class="panel" id="ph-panel">
+          <div class="setrow"><div><span data-i18n="phH">Телефон</span><small data-i18n="phSub">Уведомления о матче по домашней сети Wi-Fi</small></div><button class="sw" id="sw-phone" type="button" aria-pressed="false"></button></div>
+          <div id="ph-body" hidden>
+            <div class="meta"><span data-i18n="phOpen">Открой на телефоне:</span> <b id="ph-url"></b></div>
+            <div id="ph-code" hidden><div id="ph-qr"></div><div id="ph-num"></div><div class="meta" id="ph-left"></div></div>
+            <div class="row" style="justify-content:flex-start;margin:8px 0"><button type="button" class="pill pri" id="ph-new" data-i18n="phNew">Получить код</button><button type="button" class="pill" id="ph-test" data-i18n="phTest">Тестовое уведомление</button><button type="button" class="pill" id="ph-forget" data-i18n="phForget">Отключить телефоны</button></div>
+            <div class="meta" id="ph-state"></div>
+          </div>
+        </div>
         <div class="panel" id="rep-panel"></div>
         <div class="panel" id="upd-panel">
           <h3 data-i18n="updH">Обновления</h3>
@@ -361,6 +370,8 @@
 <script src="heroart.js"></script>
 <script src="material.js"></script>
 <script src="rem.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="phoneui.js"></script>
 <script src="replay.js"></script>
 <script src="inspect.js"></script>
 </body></html>

@@ -161,3 +161,8 @@ html.asleep *,html.asleep *::before,html.asleep *::after{animation-play-state:pa
 .insrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.18)}
 .insrow>div{min-width:0}
 .insrow small{display:block;color:var(--mut);word-break:break-all;font-size:11px}
+
+/* телефон */
+#ph-code{margin:10px 0}
+#ph-qr svg{display:block;background:#fff;border-radius:12px}
+#ph-num{font-size:34px;font-weight:700;letter-spacing:3px;margin-top:8px}

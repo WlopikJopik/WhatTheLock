@@ -74,8 +74,8 @@ test('у каждого достижения есть название и опи
 
 test('версия приложения 3.25 в package.json и lock-файле', () => {
   const root = path.join(__dirname, '..');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.25.0');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.25.0');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.26.0');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.26.0');
 });
 
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));

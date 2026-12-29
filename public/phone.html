@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WTL на телефоне</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;background:#0d101d;color:#eaefff;font:18px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .3s}
+body.hit{background:#4a569c}
+main{padding:24px;width:100%;max-width:360px}
+input,button{box-sizing:border-box;width:100%;font:inherit;border-radius:14px;padding:14px;margin-top:12px;border:1px solid #8b9be055}
+input{background:#161b33;color:inherit;text-align:center;font-size:30px;letter-spacing:3px}
+button{background:#7b8cde;color:#0d101d;font-weight:600}
+p{color:#8a94b8}
+#big{font-size:28px;font-weight:600;color:#f5b971;min-height:1.3em}
+</style>
+</head>
+<body>
+<main>
+  <h1>WhatTheLock</h1>
+  <form id="f" hidden>
+    <p>Введи код из лаунчера: Настройки → Телефон</p>
+    <input id="code" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000-0000">
+    <button>Подключить</button>
+  </form>
+  <div id="live" hidden>
+    <div id="big"></div>
+    <p id="state">Подключаюсь…</p>
+    <button id="sound" type="button">Включить звук</button>
+    <p>Держи эту страницу открытой и экран включённым. Для уведомлений с выключенным экраном нужно приложение, его пока нет.</p>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let key = '';
+try { key = localStorage.getItem('wtl_key') || ''; } catch (e) {}
+let since = null;
+let audio = null;
+const show = (paired) => { $('f').hidden = paired; $('live').hidden = !paired; };
+
+function beep() {
+  if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+  if (!audio) return;
+  [0, 0.25, 0.5].forEach((at) => {
+    const o = audio.createOscillator();
+    o.frequency.value = 880;
+    o.connect(audio.destination);
+    o.start(audio.currentTime + at);
+    o.stop(audio.currentTime + at + 0.15);
+  });
+}
+function notify(text) {
+  $('big').textContent = text;
+  document.body.classList.add('hit');
+  setTimeout(() => document.body.classList.remove('hit'), 4000);
+  beep();
+}
+$('sound').onclick = () => { audio = new AudioContext(); $('sound').textContent = 'Звук включён'; beep(); };
+
+async function pair(code) {
+  const r = await fetch('pair', { method: 'POST', body: JSON.stringify({ code }) }).catch(() => null);
+  if (!r || !r.ok) return alert(r ? 'Код не подошёл или уже сгорел. Получи новый.' : 'ПК не отвечает');
+  key = (await r.json()).key;
+  try { localStorage.setItem('wtl_key', key); } catch (e) {}
+  since = null;
+  show(true);
+}
+$('code').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d; };
+$('f').onsubmit = (e) => { e.preventDefault(); pair($('code').value); };
+
+async function poll() {
+  if (key) {
+    try {
+      const r = await fetch('events' + (since === null ? '' : '?since=' + since), { headers: { Authorization: 'Bearer ' + key } });
+      if (r.status === 401) { key = ''; show(false); }
+      else {
+        const d = await r.json();
+        since = d.last;
+        $('state').textContent = 'Подключено, жду матч';
+        for (const ev of d.events) notify(ev.type === 'match' ? 'Матч начался!' : 'Тестовое уведомление');
+      }
+    } catch (e) { $('state').textContent = 'ПК не отвечает'; }
+  }
+  setTimeout(poll, 2000);
+}
+const fromQr = location.hash.slice(1);
+history.replaceState(null, '', location.pathname);
+show(Boolean(key));
+if (fromQr && !key) pair(fromQr);
+poll();
+</script>
+</body>
+</html>

@@ -27,6 +27,7 @@ const xproxy = require('./lib/xproxy');
 const logs = require('./lib/logs');
 const presets = require('./lib/presets');
 const inspect = require('./lib/inspect');
+const phone = require('./lib/phone');
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
 const FIXED_PORT = 47321; // фиксированный порт, чтобы localStorage жил между запусками
@@ -79,6 +80,8 @@ const STATIC = {
   '/inspect.js': ['inspect.js', 'text/javascript'],
   '/material.js': ['material.js', 'text/javascript'],
   '/rem.js': ['rem.js', 'text/javascript'],
+  '/phoneui.js': ['phoneui.js', 'text/javascript'],
+  '/vendor/qrcode.js': ['vendor/qrcode.js', 'text/javascript'],
   '/material.css': ['material.css', 'text/css'],
   '/vendor/model-viewer.min.js': ['vendor/model-viewer.min.js', 'text/javascript'],
   '/herothemes.css': ['herothemes.css', 'text/css'],
@@ -195,6 +198,7 @@ const GET = {
   '/api/addons-status': () => install.status(),
   '/api/inspect': (q) => inspect.status(q.get('k') || ''),
   '/api/s2v': () => inspect.toolStatus(),
+  '/api/phone': () => phone.status(),
   '/api/job': (q) => install.jobPublic(q.get('id') || ''),
   '/api/open-addons': async () => {
     const { addons } = install.gamePaths();
@@ -232,6 +236,10 @@ const POST = {
   '/api/inspect-start': (b) => inspect.start({ id: Number(b.id) || 0, idx: Number(b.idx) || 0, installed: Boolean(b.installed), file: typeof b.file === 'string' ? b.file : '' }),
   '/api/inspect-view': (b) => inspect.convert(String(b.k || ''), Number(b.n) || 0),
   '/api/s2v-install': () => inspect.toolInstall(),
+  '/api/phone-set': (b) => phone.setOn(b.on === true),
+  '/api/phone-code': () => phone.newCode(),
+  '/api/phone-test': () => phone.test(),
+  '/api/phone-forget': () => phone.forget(),
   '/api/fps-apply': (b) => fps.apply(b.lines),
   '/api/fps-remove': () => fps.remove(),
   '/api/addons-patch': () => install.patchAddons(),
@@ -307,7 +315,7 @@ function startServer(port = FIXED_PORT) {
       if (port && e.code === 'EADDRINUSE') startServer(0).then(resolve, reject);
       else reject(e);
     });
-    srv.listen(port, '127.0.0.1', () => { if (!process.env.NODE_TEST_CONTEXT) rpc.start(); return resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }); });
+    srv.listen(port, '127.0.0.1', () => { if (!process.env.NODE_TEST_CONTEXT) { rpc.start(); phone.init(); } return resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }); });
   });
 }
 
