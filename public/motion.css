@@ -26,20 +26,35 @@ body.scattered .card,body.scattered .panel,body.scattered .view,body.scattered .
 @keyframes hammer{50%{rotate:-55deg}}
 
 /* WTL Companions */
-#helpers{position:absolute;left:86px;right:0;bottom:2px;height:48px;pointer-events:none;z-index:40}
-.helper{position:absolute;left:0;bottom:0;width:48px;height:48px}
-.helper .flip{display:block;width:48px;height:48px;transition:transform .12s}
-.helper span.body{display:block;width:48px;height:48px;pointer-events:auto;cursor:grab;animation:lh-hop .7s ease-in-out infinite alternate;transform-origin:50% 100%}
-.helper img{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+#helpers{position:absolute;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+#helpers[hidden]{display:none}
+.helper{position:absolute;left:0;top:0;width:48px;height:48px}
+.helper .flip{display:block;width:48px;height:48px;transform-origin:50% 100%}
+.helper span.body{display:block;width:48px;height:48px;pointer-events:auto;cursor:grab;touch-action:none;animation:lh-hop .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.helper .body img{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
 .helper.rest span.body{animation-duration:2.4s}
 .helper.jump span.body{animation:lh-jump .9s ease-out}
-.helper.petted span.body{animation:lh-pet .35s ease-in-out infinite alternate;cursor:grabbing}
+.helper.petted span.body{animation:lh-pet .35s ease-in-out infinite alternate}
 .helper.oof span.body{animation:lh-oof .5s ease-out}
-.helper b{position:absolute;left:50%;bottom:52px;translate:-50% 0;font-size:18px;font-weight:400;opacity:0}
+.helper.held span.body{animation:lh-pet .25s ease-in-out infinite alternate;cursor:grabbing}
+.helper.eating span.body{animation:lh-pet .18s ease-in-out infinite alternate}
+.helper b{position:absolute;left:50%;bottom:calc(48px * var(--size,1) + 4px);translate:-50% 0;font-size:18px;font-weight:400;opacity:0}
 .helper b.on{animation:lh-emo 1.3s ease-out}
+.helper .snack{display:none;position:absolute;left:50%;bottom:calc(48px * var(--size,1) + 6px);translate:-50% 0;width:84px;border-radius:8px;border:2px solid #fff;box-shadow:0 4px 14px #0008}
+.helper.eating .snack{display:block}
+.helper .count{position:absolute;left:50%;bottom:calc(48px * var(--size,1) + 6px);translate:-50% 0;display:none;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:#10141ae6;color:#fff;font:700 14px/1.2 system-ui,sans-serif;font-style:normal;white-space:nowrap}
+.helper .count img{width:12px;height:16px;object-fit:contain}
+.helper.fed:hover:not(.eating) .count{display:flex}
+.soul{position:absolute;left:0;top:0;width:40px;height:40px;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 0 7px #3fe0d0aa)}
+.lh-n{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.lh-n input{width:80px}
 @keyframes lh-hop{to{translate:0 -6px}}
 @keyframes lh-jump{25%{translate:0 -26px}50%{translate:0 0}72%{translate:0 -14px}}
 @keyframes lh-pet{from{scale:1.14 .86}to{scale:.94 1.06}}
 @keyframes lh-oof{30%{rotate:-22deg;scale:1.1 .85}65%{rotate:14deg}}
 @keyframes lh-emo{15%,75%{opacity:1;translate:-50% -6px}100%{translate:-50% -16px}}
 @media(prefers-reduced-motion:reduce){.helper span.body{animation:none}}
+
+#heroart{cursor:pointer;-webkit-user-drag:none;user-select:none}
+#heroart.tap{animation:art-tap .3s ease-out}
+@keyframes art-tap{30%{scale:.93;rotate:-3deg}70%{rotate:2deg}}

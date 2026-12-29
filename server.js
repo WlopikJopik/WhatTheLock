@@ -28,6 +28,7 @@ const logs = require('./lib/logs');
 const presets = require('./lib/presets');
 const inspect = require('./lib/inspect');
 const phone = require('./lib/phone');
+const telegram = require('./lib/telegram');
 const link = require('./lib/link');
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
@@ -83,12 +84,13 @@ const STATIC = {
   '/rem.js': ['rem.js', 'text/javascript'],
   '/newthemes.css': ['newthemes.css', 'text/css'],
   '/motion.css': ['motion.css', 'text/css'],
-  '/comic.css': ['comic.css', 'text/css'],
+  '/rings.css': ['rings.css', 'text/css'],
   '/rings.js': ['rings.js', 'text/javascript'],
   '/companions.js': ['companions.js', 'text/javascript'],
   '/scatter.js': ['scatter.js', 'text/javascript'],
   '/linkui.js': ['linkui.js', 'text/javascript'],
   '/phoneui.js': ['phoneui.js', 'text/javascript'],
+  '/tgui.js': ['tgui.js', 'text/javascript'],
   '/vendor/qrcode.js': ['vendor/qrcode.js', 'text/javascript'],
   '/material.css': ['material.css', 'text/css'],
   '/vendor/model-viewer.min.js': ['vendor/model-viewer.min.js', 'text/javascript'],
@@ -207,6 +209,7 @@ const GET = {
   '/api/inspect': (q) => inspect.status(q.get('k') || ''),
   '/api/s2v': () => inspect.toolStatus(),
   '/api/phone': () => phone.status(),
+  '/api/tg': () => telegram.state(),
   '/api/link': () => phone.linkStatus(),
   '/api/job': (q) => install.jobPublic(q.get('id') || ''),
   '/api/open-addons': async () => {
@@ -246,6 +249,10 @@ const POST = {
   '/api/inspect-view': (b) => inspect.convert(String(b.k || ''), Number(b.n) || 0),
   '/api/s2v-install': () => inspect.toolInstall(),
   '/api/phone-set': (b) => phone.setOn(b.on === true),
+  '/api/tg-token': async (b) => { const s = await telegram.setToken(b.token); phone.init(); return s; },
+  '/api/tg-code': () => telegram.newCode(),
+  '/api/tg-test': () => telegram.test(),
+  '/api/tg-forget': () => { const s = telegram.forget(); phone.init(); return s; },
   '/api/phone-code': () => phone.newCode(),
   '/api/phone-test': () => phone.test(),
   '/api/phone-forget': () => phone.forget(),
@@ -340,7 +347,7 @@ function startServer(port = FIXED_PORT) {
       if (port && e.code === 'EADDRINUSE') startServer(0).then(resolve, reject);
       else reject(e);
     });
-    srv.listen(port, '127.0.0.1', () => { if (!process.env.NODE_TEST_CONTEXT) { rpc.start(); phone.init(); } return resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }); });
+    srv.listen(port, '127.0.0.1', () => { if (!process.env.NODE_TEST_CONTEXT) { rpc.start(); phone.init(); telegram.start(); } return resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }); });
   });
 }
 

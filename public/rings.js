@@ -1,12 +1,12 @@
 'use strict';
-// Фон из игры (круг с гексаграммой): тема «Deadlock» и темы героев. Видео на чёрном,
+// Фон из игры (круг с гексаграммой): темы героев. Видео на чёрном,
 // накладывается «экраном», так что видны только линии; в темах героев они в цвет героя.
 (() => {
   const box = document.getElementById('rings');
   const vid = box.firstElementChild;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   function sync() {
-    const on = Theme.name === 'deadlock' || Boolean(HeroThemes.byTheme(Theme.name));
+    const on = Boolean(HeroThemes.byTheme(Theme.name));
     box.hidden = !on;
     if (!on) { vid.pause(); return; }
     if (!vid.getAttribute('src')) vid.src = 'rings.webm';

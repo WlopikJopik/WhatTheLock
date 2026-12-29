@@ -39,3 +39,16 @@
 :root[data-theme=nothing] .card,:root[data-theme=nothing] .panel,:root[data-theme=nothing] .mc{border-radius:22px;box-shadow:none}
 :root[data-theme=nothingglass] .win{background:radial-gradient(60% 60% at 15% 20%,#5b6c8f88,transparent 70%),radial-gradient(50% 60% at 90% 80%,#8f4a5a77,transparent 70%),radial-gradient(#ffffff22 1px,transparent 1.5px) 0 0/14px 14px,#0b0c10}:root[data-theme=nothingglass] .card,:root[data-theme=nothingglass] .panel,:root[data-theme=nothingglass] .mc,:root[data-theme=nothingglass] .mdl,:root[data-theme=nothingglass] .side{border-radius:30px;background:linear-gradient(135deg,#ffffff24,#ffffff0a 45%,#ffffff14);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff1f,0 12px 32px #0007;border:1px solid #ffffff26}:root[data-theme=nothingglass] .mdl{background-color:#14151bcc}
 :root[data-theme=oil] .win{background:conic-gradient(from var(--oil,0deg) at 30% 40%,#2a105033,#06403a44,#4a1a3a33,#3a300a2a,#102a6033,#2a105033),#07070a;animation:oil 24s linear infinite}:root[data-theme=oil] .card,:root[data-theme=oil] .panel{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--oil,0deg),#7b4dff,#19c6b0,#c9d65a,#ff6a9e,#7b4dff) border-box;animation:oil 14s linear infinite;border-radius:18px}:root[data-theme=oil] .pill.pri{background:linear-gradient(100deg,#b18cff,#54d6c4,#ff8fb4)}:root[data-theme=oil]property --oil{syntax:"<angle>";inherits:false;initial-value:0deg}:root[data-theme=oil]keyframes oil{to{--oil:360deg}}
+
+/* типы: тёмный Claude, светлый VS Code, янтарный терминал */
+:root[data-theme=claude][data-variant=claudedark]{color-scheme:dark;--bg:#262624;--win:#262624;--panel:#30302e;--panel2:#3a3a36;--code:#3a3a36;--text:#f5f4ee;--hi:#f5f4ee;--hole:#262624;
+  --mut:#a6a39a;--txt2:#f5f4ee;--txt3:#a6a39a;--navc:#a6a39a;--flat:#a6a39a;--line:#45443f;--line2:#45443f;--track:#3a3a36;--dothov:#3a3a36;--dotbg:#3a3a36;
+  --violet:#d97757;--violet2:#e08a6c;--acc1:#d97757;--acc2:#d97757;--on:#1f1e1c;--w1:#ffffff0a;--w2:#ffffff12;--w3:#ffffff1f;--w4:#45443f;--field:#3a3a36;--segbg:#3a3a36;--sh:#0006}
+:root[data-theme=vscode][data-variant=vscodelight]{color-scheme:light;--bg:#ffffff;--win:#ffffff;--panel:#f3f3f3;--panel2:#e8e8e8;--code:#e8e8e8;--text:#1f1f1f;--hi:#000;--hole:#ffffff;
+  --mut:#6a6a6a;--txt2:#1f1f1f;--txt3:#6a6a6a;--navc:#6a6a6a;--flat:#6a6a6a;--line:#d4d4d4;--line2:#d4d4d4;--track:#e8e8e8;--dothov:#e8e8e8;--dotbg:#e8e8e8;
+  --violet:#007acc;--violet2:#005a9e;--w1:#0000000a;--w2:#00000012;--w3:#0000001f;--w4:#d4d4d4;--field:#fff;--segbg:#e8e8e8;--sh:#00000022}
+:root[data-theme=vscode][data-variant=vscodelight] .side{background:#2c2c2c;--navc:#bbb;--mut:#bbb;--text:#fff}
+:root[data-theme=terminal][data-variant=terminalamber]{--bg:#0a0602;--win:#0a0602;--panel:#120c03;--panel2:#1c1204;--code:#1c1204;--text:#ffb000;--hi:#ffb000;--hole:#0a0602;
+  --mut:#b37b00;--txt2:#ffb000;--txt3:#b37b00;--navc:#b37b00;--flat:#b37b00;--line:#5a3f00;--line2:#5a3f00;--track:#1c1204;--dothov:#1c1204;--dotbg:#1c1204;
+  --violet:#ffb000;--violet2:#ffc94d;--acc1:#ffb000;--acc2:#ffb000;--w4:#5a3f00;--field:#1c1204;--segbg:#1c1204}
+:root[data-theme=terminal][data-variant=terminalamber] *{text-shadow:none}

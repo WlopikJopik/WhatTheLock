@@ -1,0 +1,6 @@
+/* фон с кругом: поверх окна «экраном», мышь не перехватывает */
+#rings{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:screen;isolation:isolate}
+#rings[hidden]{display:none}
+#rings video{width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(1.25) contrast(1.2);opacity:.8}
+[data-theme=hero] #rings::after{content:"";position:absolute;inset:0;background:var(--ha);mix-blend-mode:multiply}
+[data-theme=hero] #rings video{filter:grayscale(1) brightness(1.9) contrast(1.25)}
