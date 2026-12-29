@@ -1,0 +1,61 @@
+/* фон с кругом: поверх окна «экраном», мышь не перехватывает */
+#rings{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:screen;isolation:isolate}
+#rings[hidden]{display:none}
+#rings video{width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(1.25) contrast(1.2);opacity:.8}
+[data-theme=hero] #rings::after{content:"";position:absolute;inset:0;background:var(--ha);mix-blend-mode:multiply}
+[data-theme=hero] #rings video{filter:grayscale(1) brightness(1.9) contrast(1.25)}
+
+/* ───────── «Deadlock»: нуарный комикс — тушь, старая бумага, растр, красный и жёлтый ───────── */
+:root[data-theme=deadlock]{
+  --bg:#0b0a09;--win:#100e0d;--line:#4a4238;--text:#f1e7d0;--mut:#b3a892;
+  --violet:#d9422b;--violet2:#f2b33d;--panel:#1d1916;--panel2:#171411;--code:#0b0a09;--acc1:#e8533a;--acc2:#b8301d;
+  --up:#3f9d63;--down:#d9422b;--flat:#8b8374;
+  --w1:#ffffff0a;--w2:#ffffff14;--w3:#ffffff22;--w4:#ffffff34;--field:#0b0a09ee;--segbg:#00000070;
+  --txt2:#ddd2bb;--txt3:#c3b8a1;--track:#2c2721;--line2:#6a604f;--dothov:#2c2721;--dotbg:#1d1916;--navc:#a2977f;
+  --hi:#fff8e6;--hole:#100e0d;--sh:#000c;--soul:#3fb6a8;
+  --serif:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif;
+  --ink:#14100d;--paper:#eadfc4;
+}
+[data-theme=deadlock] .win{background:var(--win)}
+
+/* листы бумаги: внутри них цвета переворачиваются */
+[data-theme=deadlock] :is(.card,.panel,.mdl,.gbox,.mc,.tile){
+  --text:#14100d;--mut:#5a5042;--txt2:#2c261f;--txt3:#463e33;--hi:#000;--line:#14100d;--line2:#14100d;--violet2:#a42a17;
+  --panel:#f4ecd8;--panel2:#e0d3b4;--w1:#14100d0a;--w2:#14100d14;--w3:#14100d22;--w4:#14100d38;--field:#fbf5e6;--segbg:#14100d18;
+  --track:#cbbd9c;--dotbg:#e0d3b4;--dothov:#d3c4a1;--code:#f4ecd8;--hole:#eadfc4;--navc:#5a5042;
+  color:var(--text);
+  background:radial-gradient(#14100d1f 1px,transparent 1.6px) 0 0/7px 7px,var(--paper);
+  border:3px solid var(--ink);border-radius:3px;box-shadow:6px 6px 0 #000,0 0 0 1px #eadfc455}
+[data-theme=deadlock] .c2{background:radial-gradient(#14100d30 1.3px,transparent 2px) 0 0/8px 8px,repeating-conic-gradient(from 0deg at 50% 30%,#d9422b 0 7deg,#c23724 7deg 14deg);
+  --text:#fff6e0;--mut:#fff1d0;--txt2:#fff6e0;--txt3:#fff1d0;--hi:#fff;--segbg:#14100d80;--line:#14100d}
+[data-theme=deadlock] .c1{position:relative}
+[data-theme=deadlock] .art2 svg{filter:sepia(1) saturate(3) hue-rotate(-12deg) drop-shadow(6px 6px 0 #14100d)}
+[data-theme=deadlock] #t-card{background:var(--panel);border:3px solid var(--violet)}
+
+/* подписи как в кадре комикса */
+[data-theme=deadlock] h1.big{display:inline-block;font:italic 700 54px/.95 var(--serif);text-transform:uppercase;letter-spacing:.01em;
+  color:var(--ink);background:#f2b33d;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 20px 8px;transform:rotate(-2deg);text-shadow:none}
+[data-theme=deadlock] .page h2,[data-theme=deadlock] .mdl h2{font:italic 700 34px/1.05 var(--serif);text-transform:uppercase;text-shadow:2px 2px 0 var(--violet)}
+[data-theme=deadlock] h3{color:var(--violet2);letter-spacing:.14em;text-transform:uppercase}
+[data-theme=deadlock] .crumb b{font:italic 700 15px var(--serif);text-transform:uppercase;letter-spacing:.06em}
+[data-theme=deadlock] .top{border-bottom:3px solid #000}
+[data-theme=deadlock] .logo{background:var(--violet);border:2px solid var(--paper);border-radius:3px;box-shadow:3px 3px 0 #000;transform:rotate(-5deg)}
+[data-theme=deadlock] .logo svg{stroke:var(--paper)}
+[data-theme=deadlock] .side.open .brand b{font:italic 700 22px var(--serif);text-transform:uppercase}
+[data-theme=deadlock] .nav.on,[data-theme=deadlock] .nav:hover{color:var(--violet2)}
+[data-theme=deadlock] .nav.on{background:var(--violet);color:#fff6e0;border-radius:2px;transform:skewX(-7deg);box-shadow:3px 3px 0 #000}
+
+[data-theme=deadlock] .pill{border:2px solid currentColor;border-radius:2px;font:italic 700 14px var(--serif);text-transform:uppercase;letter-spacing:.05em;transform:skewX(-6deg)}
+[data-theme=deadlock] .pill.pri,[data-theme=deadlock] .cat.on{background:var(--violet);color:#fff6e0;border:2px solid #14100d;box-shadow:3px 3px 0 #14100d;text-shadow:none}
+[data-theme=deadlock] .c2 .pill.pri{background:#f2b33d;color:#14100d}
+[data-theme=deadlock] .pill:hover{transform:skewX(-6deg) translate(-1px,-2px)}
+[data-theme=deadlock] :is(.search,.sel,.seg,.themeseg,.cat,.player,.brow,.fpre,.ao,.dlrow,.note,.tag18,.dot,.avt){border-radius:2px}
+[data-theme=deadlock] :is(.search,.player){border:2px solid var(--line2)}
+[data-theme=deadlock] .seg button.on{background:var(--violet);color:#fff6e0}
+[data-theme=deadlock] .sw[aria-pressed=true]{background:var(--violet)}
+[data-theme=deadlock] :is(.bar i,.prog i){background:var(--violet)}
+[data-theme=deadlock] .mc:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:9px 10px 0 #000}
+[data-theme=deadlock] .note{background:#f2b33d;color:#14100d;border:2px solid #14100d}
+[data-theme=deadlock] .ov{background:#0b0a09d9}
+[data-theme=deadlock] #toast{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px 18px 18px 2px;box-shadow:5px 5px 0 #000}
+[data-theme=deadlock] .main{scrollbar-color:#6a604f transparent}

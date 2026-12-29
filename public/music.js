@@ -260,7 +260,7 @@ const Music = (() => {
       normal: ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6'],
       winter: ['#ffffff', '#8fdcff', '#2f86d6', '#7fd4ff'],
       light: ['#b79cff', '#7c4ae8', '#3b3fc4', '#7c4ae8'],
-      deadlock: ['#ffe2b0', '#f0a23a', '#9a5a14', '#f0a23a'],
+      deadlock: ['#ff8a5c', '#d9422b', '#14100d', '#d9422b'],
       dlmm: ['#ffe7c2', '#e0a458', '#8a5a22', '#e0a458'], vscode: ['#9cdcfe', '#007acc', '#0b4f7a', '#007acc'],
       terminal: ['#c8ffb8', '#4af626', '#17660a', '#4af626'], claude: ['#e8a58c', '#c96442', '#8a3f26', '#c96442'],
       nothing: ['#ffffff', '#f2f2f2', '#d71921', '#ffffff'], nothingglass: ['#ffffff', '#e8e8f0', '#d71921', '#ffffff'],

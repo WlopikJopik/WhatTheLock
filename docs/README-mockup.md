@@ -5,7 +5,7 @@
 
 **Лаунчер для Deadlock: моды, патчноуты, темы героев и повтор лучших моментов.**
 
-[**⬇ Скачать**](https://github.com/WlopikJopik/wtl/releases/latest)
+[**⬇ Скачать**](https://github.com/WlopikJopik/WhatTheLock/releases/latest)
 
 <img src="docs/screenshots/main.svg" alt="Главный экран" width="100%">
 </div>

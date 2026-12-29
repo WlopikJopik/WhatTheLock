@@ -210,7 +210,7 @@ test('интерфейс: новости, любимые герои, песни,
   const music = fs.readFileSync(path.join(dir, 'music.js'), 'utf8');
   assert.ok(!/createOscillator|TRACKS|synthBus/.test(music), 'встроенной музыки больше нет');
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
-  assert.equal(pkg.wtl.repo, 'WlopikJopik/wtl');
+  assert.equal(pkg.wtl.repo, 'WlopikJopik/WhatTheLock');
   assert.ok(pkg.build.extraResources.some((r) => r.from === 'playlist'));
   const main = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
   assert.ok(main.includes('cross-proxy') && main.includes("'deadlockit.com'"));

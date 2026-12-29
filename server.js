@@ -83,6 +83,8 @@ const STATIC = {
   '/rem.js': ['rem.js', 'text/javascript'],
   '/newthemes.css': ['newthemes.css', 'text/css'],
   '/motion.css': ['motion.css', 'text/css'],
+  '/comic.css': ['comic.css', 'text/css'],
+  '/rings.js': ['rings.js', 'text/javascript'],
   '/companions.js': ['companions.js', 'text/javascript'],
   '/scatter.js': ['scatter.js', 'text/javascript'],
   '/linkui.js': ['linkui.js', 'text/javascript'],
@@ -310,6 +312,7 @@ async function handle(req, res) {
       }
       if (u.pathname === '/music') return music.serve(req, res, u.searchParams);
       if (u.pathname === '/forest.webm') return serveFile(req, res, path.join(PUBLIC, 'forest.webm'), 'video/webm');
+      if (u.pathname === '/rings.webm') return serveFile(req, res, path.join(PUBLIC, 'rings.webm'), 'video/webm');
       if (u.pathname === '/jolly.webm') return serveFile(req, res, path.join(PUBLIC, 'jolly.webm'), 'video/webm');
       if (!Object.hasOwn(GET, u.pathname)) return send(res, 404, 'not found', 'text/plain');
       const days = Math.max(1, Math.min(90, parseInt(u.searchParams.get('days') || '14', 10) || 14));

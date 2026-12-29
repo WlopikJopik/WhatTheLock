@@ -187,8 +187,8 @@
     "rcedit": "^5.0.2"
   },
   "wtl": {
-    "repo": "WlopikJopik/wtl"
+    "repo": "WlopikJopik/WhatTheLock"
   },
   "desktopName": "whatthelock.desktop",
-  "homepage": "https://github.com/WlopikJopik/wtl"
+  "homepage": "https://github.com/WlopikJopik/WhatTheLock"
 }
