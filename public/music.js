@@ -126,15 +126,26 @@ const Music = (() => {
     audio.loop = tracks.length === 1 || loopOne;
     audio.src = tracks[track].url;
     label();
+    cover(tracks[track]);
     mediaSession();
     sync();
   }
 
+  // обложка рядом с названием и в системной плашке
+  function cover(tr) {
+    const img = document.getElementById('m-cover');
+    const q = new URLSearchParams((tr && tr.url || '').split('?')[1] || '');
+    img.hidden = true;
+    img.onload = () => { img.hidden = false; mediaSession(img.src); };
+    img.onerror = () => { img.hidden = true; };
+    if (q.get('name')) img.src = '/api/cover?' + q; else img.removeAttribute('src');
+  }
+
   // системные медиа-клавиши и плашка в Windows
-  function mediaSession() {
+  function mediaSession(art) {
     if (!('mediaSession' in navigator)) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: fileName.replace(/\.[^.]+$/, ''), artist: 'WhatTheLock' });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: fileName.replace(/\.[^.]+$/, ''), artist: 'WhatTheLock', ...(art && { artwork: [{ src: art }] }) });
       navigator.mediaSession.setActionHandler('previoustrack', prev);
       navigator.mediaSession.setActionHandler('nexttrack', next);
     } catch (e) {}
@@ -250,6 +261,10 @@ const Music = (() => {
       winter: ['#ffffff', '#8fdcff', '#2f86d6', '#7fd4ff'],
       light: ['#b79cff', '#7c4ae8', '#3b3fc4', '#7c4ae8'],
       deadlock: ['#ffe2b0', '#f0a23a', '#9a5a14', '#f0a23a'],
+      dlmm: ['#ffe7c2', '#e0a458', '#8a5a22', '#e0a458'], vscode: ['#9cdcfe', '#007acc', '#0b4f7a', '#007acc'],
+      terminal: ['#c8ffb8', '#4af626', '#17660a', '#4af626'], claude: ['#e8a58c', '#c96442', '#8a3f26', '#c96442'],
+      nothing: ['#ffffff', '#f2f2f2', '#d71921', '#ffffff'], nothingglass: ['#ffffff', '#e8e8f0', '#d71921', '#ffffff'],
+      oil: ['#54d6c4', '#b18cff', '#ff8fb4', '#b18cff'],
       material: ['--m3p', '--m3p', '--m3c', '--m3p'].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#d0bcff'),
     }[Theme.name] || HeroThemes.byTheme(Theme.name)?.eq || (Theme.name === 'custom' ? customPal() : ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6']);
     const grad = g.createLinearGradient(0, h - size, 0, h);

@@ -4,10 +4,10 @@
 <script src="customtheme.js"></script>
 <script src="herothemes.js"></script>
 <script>try{var u=navigator.userAgent;document.documentElement.dataset.os=/Linux/.test(u)&&!/Android/.test(u)?"linux":/Windows/.test(u)?"win":/Mac/.test(u)?"mac":"other"}catch(e){}</script>
-<script>try{var th=localStorage.getItem("wtl_theme"),hr=HeroThemes.byTheme(th);if(hr){document.documentElement.dataset.theme="hero";document.documentElement.dataset.hero=hr.id}if(["light","deadlock","winter","custom","amoled","space","dos","material"].indexOf(th)>-1){document.documentElement.dataset.theme=th;if(th==="custom")CustomTheme.apply(CustomTheme.load())}if(localStorage.getItem("wtl_glass")==="1"&&(hr||["normal","light","winter","custom","amoled"].indexOf(th||"normal")>-1))document.documentElement.dataset.glass="1"}catch(e){}</script>
+<script>try{var th=localStorage.getItem("wtl_theme"),hr=HeroThemes.byTheme(th);if(hr){document.documentElement.dataset.theme="hero";document.documentElement.dataset.hero=hr.id}if(["light","deadlock","winter","custom","amoled","space","dos","material","dlmm","vscode","terminal","claude","nothing","nothingglass","oil"].indexOf(th)>-1){document.documentElement.dataset.theme=th;if(th==="custom")CustomTheme.apply(CustomTheme.load())}if(localStorage.getItem("wtl_glass")==="1"&&(hr||["normal","light","winter","custom","amoled"].indexOf(th||"normal")>-1))document.documentElement.dataset.glass="1"}catch(e){}</script>
 <title>WhatTheLock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:wght@400;600&family=Doto:wght@700;900&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet">
 <link href="themes.css" rel="stylesheet">
 <link href="winter.css" rel="stylesheet">
@@ -15,6 +15,8 @@
 <link href="themes3.css" rel="stylesheet">
 <link href="herothemes.css" rel="stylesheet">
 <link href="material.css" rel="stylesheet">
+<link href="newthemes.css" rel="stylesheet">
+<link href="motion.css" rel="stylesheet">
 </head><body>
 <canvas id="forest" aria-hidden="true"></canvas><video id="forestv" muted loop playsinline preload="none" aria-hidden="true"></video><div id="forestlogo" aria-hidden="true">WTL</div><canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -72,7 +74,7 @@
             <label class="vol"><span data-i18n="volLbl">Громкость</span><input type="range" min="0" max="100" value="0" data-vol><output data-volout>0%</output></label>
             <button class="pbtn" type="button" id="m-loop" data-tt="musicLoop" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/><text x="12" y="15.500" text-anchor="middle" font-size="8" font-weight="800" stroke="none" fill="currentColor" id="m-loop1" visibility="hidden">1</text></svg></button>
             <button class="pbtn" type="button" id="m-file" data-tt="musicFile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
-            <span class="trk" id="m-name"></span>
+            <img id="m-cover" alt="" hidden><span class="trk" id="m-name"></span>
             <input type="file" id="m-input" accept="audio/*" hidden>
           </div>
           <div class="av" id="avrow"></div>
@@ -204,6 +206,13 @@
             <button type="button" class="tcard" data-theme-btn="space"><span class="sw3" style="background:#070a1f"><i style="background:#8fa8ff"></i><b style="background:#fff"></b></span><span data-i18n="themeSpace">Космос</span></button>
             <button type="button" class="tcard" data-theme-btn="custom"><span class="sw3" id="cust-sw" style="background:#101a22"><i style="background:#2dd4bf"></i><b style="background:#0d9488"></b></span><span data-i18n="themeCustom">Кастом тема</span></button>
             <button type="button" class="tcard" data-theme-btn="material"><span class="sw3" style="background:#141218;border-radius:16px"><i style="background:#d0bcff;border-radius:999px"></i><b style="background:#4f378b"></b></span><span>Material 3</span></button>
+            <button type="button" class="tcard" data-theme-btn="dlmm"><span class="sw3" style="background:#09090b"><i style="background:#e0a458"></i><b style="background:#1f1f23"></b></span><span>DLMM</span></button>
+            <button type="button" class="tcard" data-theme-btn="vscode"><span class="sw3" style="background:#1e1e1e"><i style="background:#007acc"></i><b style="background:#2d2d30"></b></span><span>VS Code</span></button>
+            <button type="button" class="tcard" data-theme-btn="terminal"><span class="sw3" style="background:#030703"><i style="background:#4af626"></i><b style="background:#0b1a0b"></b></span><span>Terminal</span></button>
+            <button type="button" class="tcard" data-theme-btn="claude"><span class="sw3" style="background:#f5f4ed"><i style="background:#c96442"></i><b style="background:#29261b"></b></span><span>Claude</span></button>
+            <button type="button" class="tcard" data-theme-btn="nothing"><span class="sw3" style="background:#000000"><i style="background:#d71921"></i><b style="background:#f2f2f2"></b></span><span>Nothing</span></button>
+            <button type="button" class="tcard" data-theme-btn="nothingglass"><span class="sw3" style="background:#2a2f40"><i style="background:#d71921"></i><b style="background:#ffffff55"></b></span><span>Nothing Glass</span></button>
+            <button type="button" class="tcard" data-theme-btn="oil"><span class="sw3" style="background:#07070a"><i style="background:#b18cff"></i><b style="background:#19c6b0"></b></span><span>Oil</span></button>
           </div>
           <div id="m3-opts" hidden>
             <div class="meta" data-i18n="m3Sub" style="margin:12px 0 6px">Цвет Material 3</div>
@@ -248,8 +257,21 @@
           </div>
         </div>
         <div class="panel" id="lh-panel">
-          <div class="setrow"><div><span data-i18n="lhH">Помощники Дрёма</span><small data-i18n="lhSub">Гуляют по низу лаунчера. По умолчанию включаются вместе с темой Rem</small><small id="lh-msg"></small></div>
+          <div class="setrow"><div><span data-i18n="lhH">WTL Companions</span><small data-i18n="lhSub">Гуляют по лаунчеру, дружат, бодаются и любят, когда их гладят. По умолчанию включены с темой Rem</small><small id="lh-msg"></small></div>
             <div class="row" style="margin:0"><button type="button" class="pill" id="lh-pick" data-i18n="lhPic">Своя картинка</button><button type="button" class="pill" id="lh-reset" data-i18n="lhReset">Убрать картинку</button><input type="file" id="lh-file" accept="image/*" hidden><button class="sw" id="sw-helpers" type="button" aria-pressed="false"></button></div></div>
+        </div>
+        <div class="panel" id="sc-panel">
+          <div class="setrow"><div><span data-i18n="scH">Рассыпать интерфейс</span><small data-i18n="scSub">Всё упадёт, а через пару секунд придёт строитель и починит</small></div><button type="button" class="pill" id="sc-go" data-i18n="scGo">Рассыпать</button></div>
+        </div>
+        <div class="panel" id="ml-panel">
+          <div class="setrow"><div><span>Mod Link</span><small data-i18n="mlSub">Друг узнаёт о модах, которые ты ставишь. Нужна общая сеть Wi-Fi или VPN (Radmin, Tailscale)</small></div><button class="sw" id="sw-link" type="button" aria-pressed="false"></button></div>
+          <div id="ml-body" hidden>
+            <div class="row" style="justify-content:flex-start;margin:8px 0"><label data-i18n="mlName">Твоё имя</label><input id="ml-name" maxlength="32"></div>
+            <div class="meta"><span data-i18n="mlMine">Твой адрес для друга:</span> <b id="ml-addr"></b></div>
+            <div class="row" style="justify-content:flex-start;margin:8px 0"><button type="button" class="pill pri" id="ml-new" data-i18n="phNew">Получить код</button><b id="ml-num"></b></div>
+            <form id="ml-join" class="row" style="justify-content:flex-start;margin:8px 0"><input id="ml-to" data-i18n-ph="mlToPh" placeholder="Адрес друга" autocomplete="off" required><input id="ml-code" placeholder="0000-0000" maxlength="9" autocomplete="off" required><button class="pill" data-i18n="mlJoin">Подключиться</button></form>
+            <div class="err-line" id="ml-msg"></div><div id="ml-peers"></div>
+          </div>
         </div>
         <div class="panel" id="ph-panel">
           <div class="setrow"><div><span data-i18n="phH">Телефон</span><small data-i18n="phSub">Уведомления о матче по домашней сети Wi-Fi</small></div><button class="sw" id="sw-phone" type="button" aria-pressed="false"></button></div>
@@ -370,8 +392,11 @@
 <script src="heroart.js"></script>
 <script src="material.js"></script>
 <script src="rem.js"></script>
+<script src="companions.js"></script>
+<script src="scatter.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="phoneui.js"></script>
+<script src="linkui.js"></script>
 <script src="replay.js"></script>
 <script src="inspect.js"></script>
 </body></html>

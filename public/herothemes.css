@@ -122,12 +122,3 @@ html[data-glass="1"][data-theme=hero] .c2{background:var(--deco2,linear-gradient
 @keyframes rem-spin{to{rotate:360deg}}
 @keyframes rem-glow{from{opacity:.3}to{opacity:.85}}
 @media(prefers-reduced-motion:reduce){.rem-stars i{animation:none;opacity:.6}}
-
-/* помощники */
-#helpers{position:absolute;left:86px;right:0;bottom:2px;height:48px;pointer-events:none;z-index:40}
-.helper{position:absolute;left:0;bottom:0;width:48px;height:48px;display:flex;align-items:flex-end;justify-content:center}
-.helper span{display:block;width:48px;height:48px;animation:lh-hop .7s ease-in-out infinite alternate}
-.helper img{width:100%;height:100%;object-fit:contain;object-position:bottom}
-.helper.rest span{animation-duration:2.4s}
-@keyframes lh-hop{to{translate:0 -6px}}
-@media(prefers-reduced-motion:reduce){.helper span{animation:none}}

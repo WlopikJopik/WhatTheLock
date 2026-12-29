@@ -1,0 +1,45 @@
+/* чуть больше движения: короткие переходы, без мельтешения */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.view.on .card,.view.on .panel{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.view.on .card+.card,.view.on .panel:nth-of-type(2){animation-delay:.07s}
+.view.on .panel:nth-of-type(3){animation-delay:.12s}
+.view.on .panel:nth-of-type(n+4){animation-delay:.16s}
+@keyframes rise{from{opacity:0;translate:0 12px}}
+.mc:hover,.tcard:hover{translate:0 -3px}
+.mc,.tcard,.nav svg,.pill,.cat,.pbtn{transition:translate .2s,scale .2s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+.nav:hover svg{translate:0 -2px;scale:1.08}
+.pill:active,.cat:active,.pbtn:active,.tcard:active{scale:.95}
+#modal:not([hidden]) .mdl{animation:pop .24s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;scale:.94}}
+#m-cover{width:30px;height:30px;border-radius:8px;object-fit:cover;flex-shrink:0}
+#m-cover:not([hidden]){animation:pop .3s both}
+@media(prefers-reduced-motion:reduce){.view.on .card,.view.on .panel{animation:none}}
+
+/* рассыпанный интерфейс и строитель */
+.fallen{position:relative;z-index:60;will-change:transform}
+body.scattered .card,body.scattered .panel,body.scattered .view,body.scattered .side{overflow:visible!important}
+#builder{position:fixed;left:-160px;bottom:12px;z-index:90;font-size:96px;line-height:1;pointer-events:none;transition:left 1.6s linear;text-align:center}
+#builder img{display:block;height:180px}
+#builder small{display:block;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin-bottom:6px}
+#builder i{display:inline-block;font-style:normal;font-size:56px;transform-origin:80% 80%}
+#builder.work i{animation:hammer .34s ease-in infinite}
+@keyframes hammer{50%{rotate:-55deg}}
+
+/* WTL Companions */
+#helpers{position:absolute;left:86px;right:0;bottom:2px;height:48px;pointer-events:none;z-index:40}
+.helper{position:absolute;left:0;bottom:0;width:48px;height:48px}
+.helper .flip{display:block;width:48px;height:48px;transition:transform .12s}
+.helper span.body{display:block;width:48px;height:48px;pointer-events:auto;cursor:grab;animation:lh-hop .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.helper img{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+.helper.rest span.body{animation-duration:2.4s}
+.helper.jump span.body{animation:lh-jump .9s ease-out}
+.helper.petted span.body{animation:lh-pet .35s ease-in-out infinite alternate;cursor:grabbing}
+.helper.oof span.body{animation:lh-oof .5s ease-out}
+.helper b{position:absolute;left:50%;bottom:52px;translate:-50% 0;font-size:18px;font-weight:400;opacity:0}
+.helper b.on{animation:lh-emo 1.3s ease-out}
+@keyframes lh-hop{to{translate:0 -6px}}
+@keyframes lh-jump{25%{translate:0 -26px}50%{translate:0 0}72%{translate:0 -14px}}
+@keyframes lh-pet{from{scale:1.14 .86}to{scale:.94 1.06}}
+@keyframes lh-oof{30%{rotate:-22deg;scale:1.1 .85}65%{rotate:14deg}}
+@keyframes lh-emo{15%,75%{opacity:1;translate:-50% -6px}100%{translate:-50% -16px}}
+@media(prefers-reduced-motion:reduce){.helper span.body{animation:none}}

@@ -106,6 +106,7 @@ const V3 = (() => {
     modal(`<h2>${esc(t('creditsBtn'))}</h2>
       <div class="cr"><small>${esc(t('crPlaylist'))}</small><div>${who(['FatalFuze', 'DeadAir', 'Devvy'])} ${esc(t('crAnd'))} <a data-u="https://deadlock-api.com/" onclick="openExt(this.dataset.u)">Deadlock-api.com</a></div></div>
       <div class="cr"><small>${esc(t('crHeroMusic'))}</small><div>${who(['Cranefly'])}</div></div>
+      <div class="cr"><small>${esc(t('crHelper'))}</small><div>${who(['victorblino'])}</div></div>
       <div class="cr"><small>${esc(t('crGame'))}</small><div>${who(['Valve'])} — ${esc(t('crGameFor'))}</div></div>
       <div class="cr"><small>${esc(t('crDev'))}</small><div>${who(['Claude'])} ${esc(t('crAnd'))} ${who(['Kiranie'])} (AKA WlopikJopik)</div></div>
       <div class="cr"><small>${esc(t('crTester'))}</small><div>${who(['malikvalikov008'])}</div></div>

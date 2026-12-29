@@ -1,0 +1,25 @@
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/base.vcss" />
+		<include src="s2r://panorama/styles/citadel_base_styles.vcss" />
+		<include src="s2r://panorama/styles/citadel_hud_and_db_overlay.vcss" />
+		<include src="s2r://panorama/styles/wtl_helper.vcss" />
+	</styles>
+	<scripts>
+		<include src="s2r://panorama/scripts/wtl_helper.vjs" />
+	</scripts>
+	<CitadelOverlay class="HUDOverlay" hittest="false">
+		<CitadelClientStatus id="ClientStatus" hittest="false" hittestchildren="false" />
+		<Panel id="MutedPanel" class="LeftRightFlow" onmouseover="UIShowTextTooltip( #citadel_game_audio_muted );" onmouseout="UIHideTextTooltip()" hittest="false" hittestchildren="false">
+			<Panel class="MutedIcon" />
+		</Panel>
+		<Label id="ClientServerDebugStats" hittest="false" hittestchildren="false" />
+		<Label id="WtlMark" text="WTL Helper" hittest="false" />
+		<ToastManager id="ToastManager" hittest="false" toastduration="5.0s" maxtoastsvisible="3" />
+		<CitadelTooltipManager id="TooltipManager" hittest="false" />
+		<Panel class="QuittingOverlay" hittest="false">
+			<Panel class="QuittingOverlayLogoInner" hittest="false" />
+			<Panel class="QuittingOverlayLogoOutter" hittest="false" />
+		</Panel>
+	</CitadelOverlay>
+</root>

@@ -8,9 +8,9 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', 'material', ...HeroThemes.LIST.map((h) => h.theme)];
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', 'material', 'dlmm', 'vscode', 'terminal', 'claude', 'nothing', 'nothingglass', 'oil', ...HeroThemes.LIST.map((h) => h.theme)];
   const SPACE_FAMILY = ['space', 'dos', 'dosforest'];
-  const NO_GLASS = ['dos', 'dosforest', 'deadlock', 'material']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
+  const NO_GLASS = ['dos', 'dosforest', 'deadlock', 'material', 'dlmm', 'vscode', 'terminal', 'claude', 'nothing', 'nothingglass', 'oil']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
   let glass = false;
   try { glass = localStorage.getItem('wtl_glass') === '1'; } catch (e) {}
   let current = 'normal';
@@ -89,7 +89,10 @@ const Theme = (() => {
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-theme-btn]');
-    if (b) set(b.dataset.themeBtn);
+    if (!b) return;
+    // плавная смена: старый вид растворяется в новом
+    if (document.startViewTransition && !calm.matches) document.startViewTransition(() => set(b.dataset.themeBtn));
+    else set(b.dataset.themeBtn);
   });
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', snow);

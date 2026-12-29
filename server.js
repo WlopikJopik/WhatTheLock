@@ -28,6 +28,7 @@ const logs = require('./lib/logs');
 const presets = require('./lib/presets');
 const inspect = require('./lib/inspect');
 const phone = require('./lib/phone');
+const link = require('./lib/link');
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
 const FIXED_PORT = 47321; // фиксированный порт, чтобы localStorage жил между запусками
@@ -80,6 +81,11 @@ const STATIC = {
   '/inspect.js': ['inspect.js', 'text/javascript'],
   '/material.js': ['material.js', 'text/javascript'],
   '/rem.js': ['rem.js', 'text/javascript'],
+  '/newthemes.css': ['newthemes.css', 'text/css'],
+  '/motion.css': ['motion.css', 'text/css'],
+  '/companions.js': ['companions.js', 'text/javascript'],
+  '/scatter.js': ['scatter.js', 'text/javascript'],
+  '/linkui.js': ['linkui.js', 'text/javascript'],
   '/phoneui.js': ['phoneui.js', 'text/javascript'],
   '/vendor/qrcode.js': ['vendor/qrcode.js', 'text/javascript'],
   '/material.css': ['material.css', 'text/css'],
@@ -199,6 +205,7 @@ const GET = {
   '/api/inspect': (q) => inspect.status(q.get('k') || ''),
   '/api/s2v': () => inspect.toolStatus(),
   '/api/phone': () => phone.status(),
+  '/api/link': () => phone.linkStatus(),
   '/api/job': (q) => install.jobPublic(q.get('id') || ''),
   '/api/open-addons': async () => {
     const { addons } = install.gamePaths();
@@ -240,6 +247,14 @@ const POST = {
   '/api/phone-code': () => phone.newCode(),
   '/api/phone-test': () => phone.test(),
   '/api/phone-forget': () => phone.forget(),
+  '/api/link-set': (b) => phone.linkSet(b.on === true),
+  '/api/link-code': () => phone.linkCode(),
+  '/api/link-connect': (b) => phone.linkConnect(String(b.address || ''), String(b.code || '')),
+  '/api/link-name': (b) => { link.setName(b.name); return phone.linkStatus(); },
+  '/api/link-unlink': (b) => { link.unlink(String(b.id || '')); return phone.linkStatus(); },
+  '/api/link-answer': async (b) => { const mod = await link.answer(String(b.oid || ''), b.accepted === true); return { ...phone.linkStatus(), mod: b.accepted === true ? mod : null }; },
+  '/api/link-resend': async (b) => { await link.resend(String(b.oid || '')); return phone.linkStatus(); },
+  '/api/link-dismiss': (b) => { link.dismiss(String(b.oid || '')); return phone.linkStatus(); },
   '/api/fps-apply': (b) => fps.apply(b.lines),
   '/api/fps-remove': () => fps.remove(),
   '/api/addons-patch': () => install.patchAddons(),
@@ -276,6 +291,13 @@ async function handle(req, res) {
       if (art) {
         const f = path.join(PUBLIC, 'art', art[1] + '.webp');
         return fs.existsSync(f) ? serveFile(req, res, f, 'image/webp') : send(res, 404, 'not found', 'text/plain');
+      }
+      if (u.pathname === '/api/cover') {
+        const c = music.coverOf(u.searchParams.get('theme') || 'normal', u.searchParams.get('name') || '');
+        if (!c) return send(res, 404, 'no cover', 'text/plain');
+        if (c.logo) return serveFile(req, res, path.join(PUBLIC, 'art', 'logo.webp'), 'image/webp');
+        res.writeHead(200, { 'Content-Type': c.type, 'X-Content-Type-Options': 'nosniff', 'Content-Length': c.data.length });
+        return res.end(c.data);
       }
       if (u.pathname === '/webm-muxer.js') return serveFile(req, res, require.resolve('webm-muxer'), 'text/javascript');
       if (u.pathname === '/api/inspect-file') {
