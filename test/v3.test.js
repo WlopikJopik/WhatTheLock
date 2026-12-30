@@ -65,7 +65,7 @@ test('у каждого достижения есть название и опи
   const src = fs.readFileSync(path.join(__dirname, '..', 'public', 'ach.js'), 'utf8');
   const ids = [...src.matchAll(/\{ id: '(\w+)'/g)].map((m) => m[1]).filter((id) => id !== 'secret'); // «???» намеренно без названия
   const i18n = fs.readFileSync(path.join(__dirname, '..', 'public', 'i18n5.js'), 'utf8');
-  assert.equal(ids.length, 18);
+  assert.equal(ids.length, 19);
   for (const id of ids) {
     assert.equal((i18n.match(new RegExp(`ach_${id}:`, 'g')) || []).length, 2, 'ach_' + id);
     assert.equal((i18n.match(new RegExp(`achd_${id}:`, 'g')) || []).length, 2, 'achd_' + id);

@@ -91,6 +91,7 @@ const STATIC = {
   '/linkui.js': ['linkui.js', 'text/javascript'],
   '/phoneui.js': ['phoneui.js', 'text/javascript'],
   '/tgui.js': ['tgui.js', 'text/javascript'],
+  '/settingscat.js': ['settingscat.js', 'text/javascript'],
   '/vendor/qrcode.js': ['vendor/qrcode.js', 'text/javascript'],
   '/material.css': ['material.css', 'text/css'],
   '/vendor/model-viewer.min.js': ['vendor/model-viewer.min.js', 'text/javascript'],
@@ -211,6 +212,7 @@ const GET = {
   '/api/phone': () => phone.status(),
   '/api/tg': () => telegram.state(),
   '/api/link': () => phone.linkStatus(),
+  '/api/remote': () => phone.remoteStatus(),
   '/api/job': (q) => install.jobPublic(q.get('id') || ''),
   '/api/open-addons': async () => {
     const { addons } = install.gamePaths();
@@ -256,6 +258,9 @@ const POST = {
   '/api/phone-code': () => phone.newCode(),
   '/api/phone-test': () => phone.test(),
   '/api/phone-forget': () => phone.forget(),
+  '/api/remote-set': (b) => phone.remoteSet(b.relay, b.auth),
+  '/api/remote-reset': () => phone.remoteReset(),
+  '/api/tg-proxy': (b) => telegram.setProxy(b.proxy),
   '/api/link-set': (b) => phone.linkSet(b.on === true),
   '/api/link-code': () => phone.linkCode(),
   '/api/link-connect': (b) => phone.linkConnect(String(b.address || ''), String(b.code || '')),

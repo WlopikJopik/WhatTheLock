@@ -41,3 +41,10 @@ test('Telegram: бот слушается только чата, прислав�
   await tg.notify('Матч начался!');
   assert.equal(sent.at(-1).chat_id, 7);
 });
+
+test('Linux: игра узнаётся по запущенному файлу, обёртки Steam не считаются', () => {
+  const { isGameCmd } = require('../lib/game');
+  assert.ok(isGameCmd('Z:\\home\\u\\Deadlock\\game\\bin\\win64\\deadlock.exe\0-steam\0'));
+  assert.ok(isGameCmd('/games/project8.exe'));
+  assert.ok(!isGameCmd('/usr/bin/reaper\0SteamLaunch\0/games/deadlock.exe\0'));
+});

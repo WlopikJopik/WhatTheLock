@@ -4,6 +4,7 @@
   let timer = 0;
   function paint(s) {
     $('#tg-setup').hidden = s.on;
+    if (document.activeElement !== $('#tg-proxy') && !$('#tg-proxy').value) $('#tg-proxy').value = s.proxy || '';
     $('#tg-body').hidden = !s.on;
     clearTimeout(timer);
     if (!s.on) return;
@@ -21,6 +22,7 @@
     $('#tg-token').value = '';
     act('/api/tg-token', { token });
   });
+  $('#tg-proxy-save').addEventListener('click', () => act('/api/tg-proxy', { proxy: $('#tg-proxy').value }));
   $('#tg-new').addEventListener('click', () => act('/api/tg-code'));
   $('#tg-test').addEventListener('click', () => act('/api/tg-test'));
   $('#tg-forget').addEventListener('click', () => act('/api/tg-forget'));

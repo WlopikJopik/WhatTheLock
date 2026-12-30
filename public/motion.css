@@ -58,3 +58,8 @@ body.scattered .card,body.scattered .panel,body.scattered .view,body.scattered .
 #heroart{cursor:pointer;-webkit-user-drag:none;user-select:none}
 #heroart.tap{animation:art-tap .3s ease-out}
 @keyframes art-tap{30%{scale:.93;rotate:-3deg}70%{rotate:2deg}}
+#heroart.done{cursor:default;animation:none}
+#finger{position:absolute;right:12%;top:250px;font-size:56px;pointer-events:none;z-index:3}
+#finger[hidden]{display:none}
+#set-cats{margin:0 0 14px;flex-wrap:wrap}
+#v-settings .panel.cat-off{display:none!important}

@@ -2,6 +2,7 @@
 // Mod Link: панель в настройках и всплывающие предложения. Использует $, t, esc, api, post, openMod, askInstall
 (() => {
   let last = '';
+  let invite = '';
   let timer = 0;
   const toast = document.createElement('div');
   toast.id = 'ml-pop';
@@ -15,6 +16,8 @@
     $('#ml-body').hidden = !s.on;
     if (document.activeElement !== $('#ml-name')) $('#ml-name').value = s.name;
     $('#ml-addr').textContent = (s.address || '').replace(/^http:\/\/|\/$/g, '') || t('phNoNet');
+    invite = s.invite || '';
+    $('#ml-bolt').hidden = !invite;
     $('#ml-num').textContent = s.code ? `${s.code} (${s.left})` : '';
     $('#ml-peers').innerHTML = s.peers.length ? s.peers.map((p) => `<div class="setrow"><span>${esc(p.name)}</span><button type="button" class="pill sm" data-act="unlink" data-id="${p.id}">${esc(t('mlUnlink'))}</button></div>`).join('') : `<div class="meta">${esc(t('mlNone'))}</div>`;
     const html = !s.on ? '' : s.inbox.map((o) => card(`<b>${esc(o.from)}</b> ${esc(t('mlGot'))} <b>${esc(o.mod.name)}</b>. ${esc(t('mlAsk'))}`,
@@ -40,6 +43,7 @@
     } else if (b.dataset.act === 'unlink') act('/api/link-unlink', { id: oid });
     else act('/api/link-' + b.dataset.act, { oid });
   }
+  $('#ml-copy').addEventListener('click', () => navigator.clipboard.writeText(invite).then(() => { $('#ml-msg').textContent = t('copied'); }));
   toast.addEventListener('click', click);
   $('#ml-peers').addEventListener('click', click);
   $('#sw-link').addEventListener('click', () => act('/api/link-set', { on: $('#sw-link').getAttribute('aria-pressed') !== 'true' }));

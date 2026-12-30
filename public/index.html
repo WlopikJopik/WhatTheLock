@@ -196,7 +196,8 @@
       </div></section>
       <section class="view" id="v-settings"><div class="page">
         <h2 data-i18n="setH2">Настройки</h2><p class="sub" data-i18n="setSub">WhatTheLock · данные из deadlock-api.com (патчноуты форума и Steam, статистика матчей)</p>
-        <div class="panel" id="theme-panel">
+        <div class="seg" id="set-cats" role="tablist"><button type="button" role="tab" data-c="look" data-i18n="cat_look">Оформление</button><button type="button" role="tab" data-c="general" data-i18n="cat_general">Общие</button><button type="button" role="tab" data-c="link" data-i18n="cat_link">Связь</button><button type="button" role="tab" data-c="game" data-i18n="cat_game">Игра</button><button type="button" role="tab" data-c="app" data-i18n="cat_app">Приложение</button></div>
+        <div class="panel" data-cat="look" id="theme-panel">
           <h3 data-i18n="themeLbl">Тема</h3>
           <div class="meta" data-i18n="themeSub2" style="margin:2px 0 0">Выбери оформление лаунчера или собери своё</div>
           <div class="tgrid" id="tgrid" role="group">
@@ -276,24 +277,25 @@
             <div class="meta" id="cust-msg" style="margin:6px 0 0"></div>
           </div>
         </div>
-        <div class="panel" id="lh-panel">
+        <div class="panel" data-cat="look" id="lh-panel">
           <div class="setrow"><div><span data-i18n="lhH">Ремчики</span><small data-i18n="lhSub">Гуляют по лаунчеру, их можно гладить и таскать. Q — душа для кормёжки. По умолчанию включены с темой Rem</small><small id="lh-msg"></small></div>
             <div class="row" style="margin:0"><label class="lh-n"><span data-i18n="lhCount">Сколько</span> <input type="range" id="lh-n" min="1" max="12" value="4"><output id="lh-nout">4</output></label><button type="button" class="pill" id="lh-pick" data-i18n="lhPic">Своя картинка</button><button type="button" class="pill" id="lh-reset" data-i18n="lhReset">Убрать картинку</button><input type="file" id="lh-file" accept="image/*" hidden><button class="sw" id="sw-helpers" type="button" aria-pressed="false"></button></div></div>
         </div>
-        <div class="panel" id="sc-panel">
+        <div class="panel" data-cat="look" id="sc-panel">
           <div class="setrow"><div><span data-i18n="scH">Рассыпать интерфейс</span><small data-i18n="scSub">Всё упадёт, а через пару секунд придёт строитель и починит</small></div><button type="button" class="pill" id="sc-go" data-i18n="scGo">Рассыпать</button></div>
         </div>
-        <div class="panel" id="ml-panel">
+        <div class="panel" data-cat="link" id="ml-panel">
           <div class="setrow"><div><span>Mod Link</span><small data-i18n="mlSub">Друг узнаёт о модах, которые ты ставишь. Нужна общая сеть Wi-Fi или VPN (Radmin, Tailscale)</small></div><button class="sw" id="sw-link" type="button" aria-pressed="false"></button></div>
           <div id="ml-body" hidden>
             <div class="row" style="justify-content:flex-start;margin:8px 0"><label data-i18n="mlName">Твоё имя</label><input id="ml-name" maxlength="32"></div>
-            <div class="meta"><span data-i18n="mlMine">Твой адрес для друга:</span> <b id="ml-addr"></b></div>
+            <div class="meta" data-i18n="mlHow">Один получает код, второй вводит его. Адрес не нужен.</div>
+            <details class="meta"><summary data-i18n="mlOther">Без ntfy.sh: по сети или через свой сервер</summary><div><span data-i18n="mlMine">Твой адрес для друга:</span> <b id="ml-addr"></b></div><div id="ml-bolt" hidden><span data-i18n="mlInvite">Ссылка для друга:</span> <button type="button" class="pill sm" id="ml-copy" data-i18n="copyLink">Скопировать</button></div></details>
             <div class="row" style="justify-content:flex-start;margin:8px 0"><button type="button" class="pill pri" id="ml-new" data-i18n="phNew">Получить код</button><b id="ml-num"></b></div>
-            <form id="ml-join" class="row" style="justify-content:flex-start;margin:8px 0"><input id="ml-to" data-i18n-ph="mlToPh" placeholder="Адрес друга" autocomplete="off" required><input id="ml-code" placeholder="0000-0000" maxlength="9" autocomplete="off" required><button class="pill" data-i18n="mlJoin">Подключиться</button></form>
+            <form id="ml-join" class="row" style="justify-content:flex-start;margin:8px 0"><input id="ml-to" data-i18n-ph="mlToPh" placeholder="Адрес или ссылка (можно пусто)" autocomplete="off"><input id="ml-code" placeholder="0000-0000" maxlength="9" autocomplete="off" required><button class="pill" data-i18n="mlJoin">Подключиться</button></form>
             <div class="err-line" id="ml-msg"></div><div id="ml-peers"></div>
           </div>
         </div>
-        <div class="panel" id="tg-panel">
+        <div class="panel" data-cat="link" id="tg-panel">
           <div><span data-i18n="tgH">Телефон через Telegram</span><div class="meta" data-i18n="tgSub">Уведомление о матче и установка модов с телефона, из любой сети</div></div>
           <div id="tg-setup">
             <div class="meta" data-i18n="tgHow">Напиши @BotFather в Telegram, создай бота командой /newbot и вставь сюда его токен. Токен никому не показывай.</div>
@@ -304,29 +306,38 @@
             <div id="tg-num" style="font:700 28px/1.3 monospace;letter-spacing:.1em"></div><div class="meta" id="tg-left"></div>
             <div class="row" style="justify-content:flex-start;margin:8px 0"><button type="button" class="pill pri" id="tg-new" data-i18n="phNew">Получить код</button><button type="button" class="pill" id="tg-test" data-i18n="phTest">Тестовое уведомление</button><button type="button" class="pill" id="tg-forget" data-i18n="tgForget">Отключить бота</button></div>
           </div>
+          <details class="meta" id="tg-proxybox"><summary data-i18n="tgProxy">Прокси для Telegram</summary><div data-i18n="tgProxyHow">socks5://хост:порт или http://логин:пароль@хост:порт. MTProto-прокси из самого Telegram не подходят.</div><div class="ccode"><div class="search"><input id="tg-proxy" autocomplete="off" spellcheck="false" maxlength="400" placeholder="socks5://127.0.0.1:1080"></div><button type="button" class="pill" id="tg-proxy-save" data-i18n="save">Сохранить</button></div></details>
           <div class="meta" id="tg-msg"></div>
         </div>
-        <div class="panel" id="ph-panel">
+        <div class="panel" data-cat="link" id="ph-panel">
           <div class="setrow"><div><span data-i18n="phH">Телефон</span><small data-i18n="phSub">Уведомления о матче по домашней сети Wi-Fi</small></div><button class="sw" id="sw-phone" type="button" aria-pressed="false"></button></div>
           <div id="ph-body" hidden>
             <div class="meta"><span data-i18n="phOpen">Открой на телефоне:</span> <b id="ph-url"></b></div>
             <div id="ph-code" hidden><div id="ph-qr"></div><div id="ph-num"></div><div class="meta" id="ph-left"></div></div>
             <div class="row" style="justify-content:flex-start;margin:8px 0"><button type="button" class="pill pri" id="ph-new" data-i18n="phNew">Получить код</button><button type="button" class="pill" id="ph-test" data-i18n="phTest">Тестовое уведомление</button><button type="button" class="pill" id="ph-forget" data-i18n="phForget">Отключить телефоны</button></div>
             <div class="meta" id="ph-state"></div>
+            <details id="rm-box"><summary data-i18n="rmH">Через интернет (свой Cloudflare Worker)</summary>
+              <div class="meta" data-i18n="rmHow">Разверни сервер Bolthole в Cloudflare (бесплатно) и вставь его адрес. Инструкция: docs/INTERNET.md в репозитории.</div>
+              <div class="ccode"><div class="search"><input id="rm-relay" autocomplete="off" spellcheck="false" maxlength="200" placeholder="https://bolthole-relay.имя.workers.dev"></div><button type="button" class="pill pri" id="rm-save" data-i18n="save">Сохранить</button></div>
+              <div class="ccode"><div class="search"><input id="rm-auth" type="password" autocomplete="off" maxlength="200" data-i18n-ph="rmAuth" placeholder="Ключ сервера, если задавал BOLTHOLE_KEYS"></div></div>
+              <div class="meta" id="rm-state"></div><div id="rm-qr"></div>
+              <div class="row" id="rm-acts" style="justify-content:flex-start;margin:8px 0" hidden><button type="button" class="pill" id="rm-copy" data-i18n="copyLink">Скопировать ссылку</button><button type="button" class="pill" id="rm-reset" data-i18n="rmReset">Новая ссылка</button></div>
+              <div class="err-line" id="rm-msg"></div>
+            </details>
           </div>
         </div>
-        <div class="panel" id="rep-panel"></div>
-        <div class="panel" id="upd-panel">
+        <div class="panel" data-cat="game" id="rep-panel"></div>
+        <div class="panel" data-cat="app" id="upd-panel">
           <h3 data-i18n="updH">Обновления</h3>
           <div class="setrow"><div><span id="upd-line">…</span><small id="upd-sub"></small></div><div class="row" style="margin:0"><button type="button" class="pill" id="upd-check" data-i18n="updCheck">Проверить</button><button type="button" class="pill pri" id="upd-go" hidden data-i18n="updNow">Обновить</button></div></div>
         </div>
-        <div class="panel" id="prof-panel">
+        <div class="panel" data-cat="general" id="prof-panel">
           <h3 data-i18n="setProfH">Профиль и уведомления</h3>
           <div class="setrow"><div><span data-i18n="pmodeLbl">Профиль в лаунчере</span><small data-i18n="pmodeSub">Авто — показываем аккаунт Steam</small><small id="steam-line"></small></div><div class="seg" id="seg-pmode"><button data-m="auto" data-i18n="pmodeAuto">Авто (Steam)</button><button data-m="manual" data-i18n="pmodeManual">Вручную</button></div></div>
           <div class="setrow"><div><span data-i18n="notifLbl">Предупреждать о ребалансе любимых героев</span><small data-i18n="notifSub">Звук и окно, когда в новом патче меняют твоих героев</small></div><div class="row" style="margin:0"><button type="button" class="pill" id="notify-test" data-i18n="notifTest">Проверить</button><button class="sw" id="sw-notify" type="button" aria-pressed="true"></button></div></div>
           <div class="setrow"><div><span data-i18n="proxyLbl">Прокси для сайта прицелов</span><small data-i18n="proxySub">http://127.0.0.1:8080</small><small id="proxy-msg"></small></div><div class="row" style="margin:0"><div class="search" style="width:230px"><input id="proxy-in" placeholder="http://127.0.0.1:8080" autocomplete="off" spellcheck="false" maxlength="80"></div><button type="button" class="pill" id="proxy-save" data-i18n="proxySave">Сохранить</button></div></div>
         </div>
-        <div class="panel">
+        <div class="panel" data-cat="general">
           <div class="setrow"><div><span data-i18n="musicLbl">Громкость музыки</span><small data-i18n="musicSub">По умолчанию 0 — замок танцует без звука</small></div><label class="vol"><input type="range" min="0" max="100" value="0" data-vol><output data-volout>0%</output></label></div>
           <div class="setrow"><div><span data-i18n="folderLbl">Свои песни</span><small data-i18n="folderSub">Положи mp3 в папку music, для зимней темы — в music\winter</small></div><button class="pill" type="button" onclick="fetch('/api/open-music')"><span data-i18n="dirBtn">Открыть папку</span></button></div>
           <div class="setrow"><div><span data-i18n="bgMusicLbl">Музыка в фоне</span><small data-i18n="bgMusicSub">Не ставить музыку на паузу, когда окно свёрнуто или спрятано в трей</small></div><button class="sw" id="sw-bgmusic" type="button" aria-pressed="false"></button></div>
@@ -339,14 +350,14 @@
           <div class="setrow"><div><span data-i18n="animeLbl">Показывать аниме-скины</span><small data-i18n="animeSub">Фильтр по ключевым словам в названии; по умолчанию скрыты</small></div><button class="sw" id="sw-anime" type="button" aria-pressed="false"></button></div>
           <div class="setrow"><div><span data-i18n="cacheLbl">Кэш данных</span><small data-i18n="cacheSub">Патчноуты — 5 мин, статистика — 10 мин</small></div><button class="pill" onclick="refreshAll()"><span data-i18n="refreshNow">Обновить сейчас</span></button></div>
         </div>
-        <div class="panel" id="x-panel">
+        <div class="panel" data-cat="general" id="x-panel">
           <h3 data-i18n="xH">Дополнительно</h3>
           <div class="setrow"><div><span data-i18n="xRestLbl">Напоминание об отдыхе</span><small data-i18n="xRestSub">Если играешь без перерыва, лаунчер подаст звук и напомнит размяться</small></div><div class="seg" id="x-rest"></div></div>
           <div class="setrow" style="align-items:flex-start"><div style="flex:1"><span data-i18n="xWeekLbl">Время в игре за неделю</span><small id="x-wsum"></small><div class="xweek" id="x-week"></div></div><button type="button" class="pill" id="x-reset" data-i18n="xReset">Сбросить</button></div>
           <div class="setrow"><div><span data-i18n="xBackupLbl">Резервная копия настроек</span><small data-i18n="xBackupSub">Тема, любимые герои, избранные билды — одним файлом.</small><small id="x-bmsg"></small></div><div class="row" style="margin:0;gap:8px"><button type="button" class="pill" id="x-export" data-i18n="xExport">Сохранить</button><button type="button" class="pill" id="x-import" data-i18n="xImport">Загрузить</button><input type="file" id="x-file" accept="application/json,.json" hidden></div></div>
           <div class="setrow"><div><span data-i18n="xKeysLbl">Горячие клавиши</span><small data-i18n="xKeysSub">Alt+1…7 — разделы, Alt+G — игра, Alt+R — случайный герой, / — поиск</small></div><div class="row" style="margin:0;gap:8px"><div class="seg" id="x-keys"></div><button type="button" class="pill" id="x-keyhelp" data-i18n="xKeysList">Список</button></div></div>
         </div>
-        <div class="panel" id="addons-panel">
+        <div class="panel" data-cat="game" id="addons-panel">
           <h3 data-i18n="addH3">Моды (addons)</h3>
           <div class="meta" id="add-status" style="margin:4px 0 0">…</div>
           <div class="row" style="justify-content:flex-start;margin:12px 0 0">
@@ -356,26 +367,26 @@
           </div>
           <div id="add-msg" class="meta" style="margin:8px 0 0"></div>
         </div>
-        <div class="panel" id="help-panel">
+        <div class="panel" data-cat="app" id="help-panel">
           <h3 data-i18n="hlpH">Логи и поддержка</h3>
           <div class="setrow"><div><span data-i18n="logCollectLbl">Собрать логи</span><small data-i18n="logCollectSub">Сохранит один файл со сведениями о системе и последними записями лаунчера</small><small id="log-msg"></small></div><button class="pill" type="button" id="log-collect"><span data-i18n="logCollectBtn">Собрать</span></button></div>
           <div class="setrow"><div><span data-i18n="logOpenLbl">Папка с логами</span><small data-i18n="logOpenSub">Сюда сохраняются логи и собранные отчёты</small></div><button class="pill" type="button" id="log-open"><span data-i18n="dirBtn">Открыть папку</span></button></div>
           <div class="setrow"><div><span data-i18n="contactLbl">Связь с разработчиком</span><small data-i18n="contactSub">Нашёл ошибку или есть идея? Напиши в Discord</small></div><button class="pill pri" type="button" id="contact-btn"><span data-i18n="contactBtn">Связаться</span></button></div>
         </div>
-        <div class="panel" id="doc-panel">
+        <div class="panel" data-cat="game" id="doc-panel">
           <h3 data-i18n="docH3">Доктор Deadlock</h3>
           <div class="meta" data-i18n="docSub" style="margin:2px 0 12px">Сканирует логи, дампы и журнал Windows, предлагает исправления</div>
           <div class="row" style="justify-content:flex-start;margin:0"><button class="pill pri" id="doc-btn" onclick="runDoctor()"><span data-i18n="docBtn">Исправить ошибки Deadlock</span></button></div>
           <div id="doc-out" style="margin-top:14px" hidden></div>
         </div>
-        <div class="panel">
+        <div class="panel" data-cat="game">
           <h3 data-i18n="gameH3">Игра</h3>
           <div class="setrow"><div><span data-i18n="giLbl">gameinfo.gi</span><small data-i18n="giSub">Файл конфигурации игры (монтирование папок, моды)</small></div>
             <div class="row" style="margin:0"><button class="pill" onclick="viewGameinfo()"><span data-i18n="giView">Посмотреть</span></button><button class="pill" id="gi-ext" onclick="openGameinfoExt()"><span data-i18n="giOpen">В блокноте</span></button></div></div>
           <div class="setrow"><div><span data-i18n="dirLbl">Папка Deadlock</span><small data-i18n="dirSub">Открывает steamapps\common\Deadlock в проводнике</small></div>
             <button class="pill" onclick="openGameDir()"><span data-i18n="dirBtn">Открыть папку</span></button></div>
         </div>
-        <div class="panel"><h3 data-i18n="aboutH3">О приложении</h3><div class="meta" style="margin:6px 0 0" data-i18n="aboutText">Неофициальное приложение, не связано с Valve. Deadlock и имена героев принадлежат Valve Corporation. Статистика — агрегаты сообщества Deadlock API; точность зависит от охвата матчей.</div><div class="meta credit" data-i18n="credit">Сделано Kiranie он же WlopikJopik вместе с Claude</div><div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="pill" id="credits-btn" data-i18n="creditsBtn">Кредиты</button></div></div>
+        <div class="panel" data-cat="app"><h3 data-i18n="aboutH3">О приложении</h3><div class="meta" style="margin:6px 0 0" data-i18n="aboutText">Неофициальное приложение, не связано с Valve. Deadlock и имена героев принадлежат Valve Corporation. Статистика — агрегаты сообщества Deadlock API; точность зависит от охвата матчей.</div><div class="meta credit" data-i18n="credit">Сделано Kiranie он же WlopikJopik вместе с Claude</div><div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="pill" id="credits-btn" data-i18n="creditsBtn">Кредиты</button></div></div>
       </div></section>
     </main>
   </div>
@@ -431,6 +442,7 @@
 <script src="vendor/qrcode.js"></script>
 <script src="phoneui.js"></script>
 <script src="tgui.js"></script>
+<script src="settingscat.js"></script>
 <script src="linkui.js"></script>
 <script src="replay.js"></script>
 <script src="inspect.js"></script>

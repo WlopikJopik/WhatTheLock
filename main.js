@@ -63,9 +63,42 @@ async function setCrossProxy(rule) {
   return true;
 }
 
+// отдельная сессия со своим прокси (сейчас для Telegram): остальной лаунчер он не затрагивает
+let proxyRule = '';
+async function proxyFetch(url, opts, proxy) {
+  const ses = session.fromPartition('wtl-proxy');
+  if (proxyRule !== proxy.rule) {
+    proxyRule = proxy.rule;
+    await ses.setProxy({ proxyRules: proxy.rule });
+    await ses.closeAllConnections();
+  }
+  return new Promise((resolve, reject) => {
+    const req = enet.request({ method: opts.method || 'GET', url, session: ses });
+    for (const [k, v] of Object.entries(opts.headers || {})) req.setHeader(k, v);
+    let asked = false;
+    req.on('login', (info, done) => {
+      if (!info.isProxy || !proxy.user || asked) return done(); // неверный пароль не переспрашиваем по кругу
+      asked = true;
+      return done(proxy.user, proxy.pass);
+    });
+    const abort = () => { req.abort(); reject(new Error('abort')); };
+    if (opts.signal?.aborted) return abort();
+    opts.signal?.addEventListener('abort', abort, { once: true });
+    req.on('error', reject);
+    req.on('response', (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => resolve({ json: async () => JSON.parse(Buffer.concat(chunks).toString('utf8')) }));
+      res.on('error', reject);
+    });
+    req.end(opts.body);
+  });
+}
+
 async function main() {
   // системный прокси/VPN для API
   net.fetch = (url, opts) => enet.fetch(url, opts);
+  net.proxyFetch = proxyFetch;
   net.openPath = async (p) => { const err = await shell.openPath(p); if (err) throw new Error(err); };
   net.openUrl = (u) => shell.openExternal(u);
   net.quitApp = () => { quitting = true; app.quit(); };

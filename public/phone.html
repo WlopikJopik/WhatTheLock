@@ -2,42 +2,94 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WTL на телефоне</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d101d">
+<title>WhatTheLock</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;min-height:100vh;background:#0d101d;color:#eaefff;font:18px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .3s}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#0d101d;color:#eaefff;font:16px system-ui,sans-serif;transition:background .3s}
 body.hit{background:#4a569c}
-main{padding:24px;width:100%;max-width:360px}
-input,button{box-sizing:border-box;width:100%;font:inherit;border-radius:14px;padding:14px;margin-top:12px;border:1px solid #8b9be055}
-input{background:#161b33;color:inherit;text-align:center;font-size:30px;letter-spacing:3px}
+header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:20px;margin:0}
+#state{color:#8a94b8;font-size:13px;text-align:right}
+main{padding:8px 16px 90px;max-width:520px;margin:0 auto}
+input,button{font:inherit;border-radius:12px;padding:12px 14px;border:1px solid #8b9be044}
+input{width:100%;background:#161b33;color:inherit}
 button{background:#7b8cde;color:#0d101d;font-weight:600}
+button.ghost{background:transparent;color:#eaefff;font-weight:400}
+button:disabled{opacity:.5}
 p{color:#8a94b8}
-#big{font-size:28px;font-weight:600;color:#f5b971;min-height:1.3em}
+#code{text-align:center;font-size:28px;letter-spacing:3px}
+#f button,#sound{width:100%;margin-top:12px}
+.mod{display:flex;gap:12px;align-items:center;background:#161b33;border-radius:14px;padding:10px;margin-top:10px}
+.mod img,.mod .ph{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#232a4d;flex:none}
+.mod .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.mod small{display:block;color:#8a94b8}
+.mod button{padding:8px 12px;font-size:14px}
+.off{opacity:.55}
+#big{font-size:26px;font-weight:600;color:#f5b971;text-align:center;min-height:1.3em;margin-top:30px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#111528;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+nav button{flex:1;background:transparent;color:#8a94b8;border:0}
+nav button[aria-current=true]{background:#232a4d;color:#eaefff}
 </style>
 </head>
 <body>
+<header><h1>WhatTheLock</h1><span id="state"></span></header>
 <main>
-  <h1>WhatTheLock</h1>
   <form id="f" hidden>
-    <p>Введи код из лаунчера: Настройки → Телефон</p>
+    <p>Введи код из лаунчера: Настройки → Связь → Телефон</p>
     <input id="code" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000-0000">
     <button>Подключить</button>
   </form>
   <div id="live" hidden>
-    <div id="big"></div>
-    <p id="state">Подключаюсь…</p>
-    <button id="sound" type="button">Включить звук</button>
-    <p>Держи эту страницу открытой и экран включённым. Для уведомлений с выключенным экраном нужно приложение, его пока нет.</p>
+    <section data-tab="mods"><div id="jobs"></div><div id="mods"></div></section>
+    <section data-tab="shop" hidden>
+      <form id="sf"><input id="q" type="search" placeholder="Поиск модов на GameBanana"></form>
+      <div id="found"></div>
+    </section>
+    <section data-tab="match" hidden>
+      <div id="big"></div>
+      <p>Когда начнётся матч, телефон напишет об этом. Нужен WTL Helper в игре. Держи страницу открытой и экран включённым.</p>
+      <button id="sound" type="button">Включить звук</button>
+    </section>
   </div>
 </main>
-<script>
+<nav id="nav" hidden>
+  <button type="button" data-go="mods" aria-current="true">Мои моды</button>
+  <button type="button" data-go="shop">Каталог</button>
+  <button type="button" data-go="match">Матч</button>
+</nav>
+<script type="module">
 const $ = (id) => document.getElementById(id);
-let key = '';
-try { key = localStorage.getItem('wtl_key') || ''; } catch (e) {}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {} return ''; };
+const STAGES = { queued: 'в очереди', download: 'качаю', extract: 'распаковываю', check: 'проверяю', install: 'ставлю', done: 'готово', error: 'ошибка', choose: 'выбери вариант на ПК' };
+
+// Через интернет: страница открыта по ссылке …/c/<токен>/#k=<код> на своём Worker
+const internet = location.pathname.includes('/c/');
+let client = null;
+let code = '';
+let key = internet ? '' : store('wtl_key');
 let since = null;
 let audio = null;
-const show = (paired) => { $('f').hidden = paired; $('live').hidden = !paired; };
+
+async function api(path, body) {
+  const init = body ? { method: 'POST', body: JSON.stringify(body) } : {};
+  let r;
+  if (internet) r = await client.fetch('/' + path, init);
+  else r = await fetch(path, { ...init, headers: { Authorization: 'Bearer ' + key } });
+  const d = await r.json();
+  if (r.status === 401) { key = ''; show(false); }
+  if (!r.ok) throw new Error(d.error || 'ошибка');
+  return d;
+}
+
+const show = (paired) => { $('f').hidden = paired || internet; $('live').hidden = !paired; $('nav').hidden = !paired; };
+const img = (src) => (/^https:\/\//.test(src || '') ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<span class="ph"></span>');
 
 function beep() {
   if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
@@ -52,42 +104,98 @@ function beep() {
 }
 function notify(text) {
   $('big').textContent = text;
+  tab('match');
   document.body.classList.add('hit');
   setTimeout(() => document.body.classList.remove('hit'), 4000);
   beep();
 }
+function tab(name) {
+  document.querySelectorAll('[data-tab]').forEach((s) => { s.hidden = s.dataset.tab !== name; });
+  document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-current', b.dataset.go === name));
+}
+$('nav').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) tab(b.dataset.go); };
 $('sound').onclick = () => { audio = new AudioContext(); $('sound').textContent = 'Звук включён'; beep(); };
 
-async function pair(code) {
-  const r = await fetch('pair', { method: 'POST', body: JSON.stringify({ code }) }).catch(() => null);
+let painted = '';
+function paint(d) {
+  $('state').textContent = d.found ? 'ПК на связи' : 'ПК на связи, игра не найдена';
+  $('jobs').innerHTML = d.jobs.filter((j) => j.stage !== 'done').map((j) => `<div class="mod"><div class="t">${esc(j.name)}<small>${esc(STAGES[j.stage] || j.stage)}${j.total ? ' · ' + Math.round((j.done / j.total) * 100) + '%' : ''}</small></div></div>`).join('');
+  const html = d.mods.length ? d.mods.map((m, i) => `<div class="mod${m.disabled ? ' off' : ''}">${img(m.thumb)}<div class="t">${esc(m.name)}<small>${m.disabled ? 'выключен' : 'включён'}</small></div>
+    <button type="button" class="ghost" data-act="toggle" data-i="${i}">${m.disabled ? 'Вкл' : 'Выкл'}</button><button type="button" class="ghost" data-act="remove" data-i="${i}">✕</button></div>`).join('') : '<p>Модов пока нет. Найди их в «Каталоге».</p>';
+  if (html !== painted) { $('mods').innerHTML = html; painted = html; }
+  mine = d.mods;
+}
+let mine = [];
+$('mods').onclick = async (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const m = mine[Number(b.dataset.i)];
+  if (b.dataset.act === 'remove' && !confirm(`Удалить «${m.name}» с ПК?`)) return;
+  b.disabled = true;
+  try {
+    await (b.dataset.act === 'remove' ? api('m/remove', { id: m.id, file: m.file }) : api('m/toggle', { id: m.id, file: m.file, enabled: m.disabled }));
+    await refresh();
+  } catch (err) { alert(err.message); b.disabled = false; }
+};
+$('sf').onsubmit = async (e) => {
+  e.preventDefault();
+  $('found').innerHTML = '<p>Ищу…</p>';
+  try {
+    const d = await api('m/search?q=' + encodeURIComponent($('q').value));
+    $('found').innerHTML = d.items.map((m) => `<div class="mod">${img(m.image)}<div class="t">${esc(m.name)}<small>${esc(m.author)}</small></div><button type="button" data-id="${Number(m.id)}">На ПК</button></div>`).join('') || '<p>Ничего не нашлось.</p>';
+  } catch (err) { $('found').innerHTML = `<p>${esc(err.message)}</p>`; }
+};
+$('found').onclick = async (e) => {
+  const b = e.target.closest('[data-id]');
+  if (!b) return;
+  b.disabled = true;
+  try { await api('m/install', { id: Number(b.dataset.id) }); b.textContent = 'Ставлю'; await refresh(); }
+  catch (err) { alert(err.message); b.disabled = false; }
+};
+
+async function refresh() {
+  const d = await api('m/state' + (since === null ? '' : '?since=' + since));
+  since = d.last;
+  paint(d);
+  for (const ev of d.events) notify(ev.type === 'match' ? 'Матч начался!' : 'Тестовое уведомление');
+}
+async function poll() {
+  if (key || client) {
+    try { await refresh(); } catch (e) { $('state').textContent = 'ПК не отвечает'; }
+  }
+  setTimeout(poll, internet ? 4000 : 2000);
+}
+
+async function pair(value) {
+  const r = await fetch('pair', { method: 'POST', body: JSON.stringify({ code: value }) }).catch(() => null);
   if (!r || !r.ok) return alert(r ? 'Код не подошёл или уже сгорел. Получи новый.' : 'ПК не отвечает');
   key = (await r.json()).key;
-  try { localStorage.setItem('wtl_key', key); } catch (e) {}
+  store('wtl_key', key);
   since = null;
   show(true);
 }
 $('code').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d; };
 $('f').onsubmit = (e) => { e.preventDefault(); pair($('code').value); };
 
-async function poll() {
-  if (key) {
+const fragment = location.hash.slice(1);
+if (internet) {
+  // код остаётся в адресе: так ссылка из закладок и с экрана «Домой» продолжает работать
+  code = new URLSearchParams(fragment).get('k') || '';
+  const root = location.href.split('/c/')[0];
+  if (!code) { $('state').textContent = 'В ссылке нет кода'; }
+  else {
     try {
-      const r = await fetch('events' + (since === null ? '' : '?since=' + since), { headers: { Authorization: 'Bearer ' + key } });
-      if (r.status === 401) { key = ''; show(false); }
-      else {
-        const d = await r.json();
-        since = d.last;
-        $('state').textContent = 'Подключено, жду матч';
-        for (const ev of d.events) notify(ev.type === 'match' ? 'Матч начался!' : 'Тестовое уведомление');
-      }
-    } catch (e) { $('state').textContent = 'ПК не отвечает'; }
+      const { Client } = await import('./sdk/index.js');
+      client = new Client(root + '#k=' + code);
+      $('state').textContent = 'Подключаюсь…';
+      show(true);
+    } catch (e) { $('state').textContent = 'Этот браузер не подходит, обнови его'; }
   }
-  setTimeout(poll, 2000);
+} else {
+  history.replaceState(null, '', location.pathname);
+  show(Boolean(key));
+  if (fragment && !key) pair(fragment);
 }
-const fromQr = location.hash.slice(1);
-history.replaceState(null, '', location.pathname);
-show(Boolean(key));
-if (fromQr && !key) pair(fromQr);
 poll();
 </script>
 </body>

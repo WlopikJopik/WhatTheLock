@@ -27,6 +27,7 @@ const Ach = (() => {
     { id: 'gambler', icon: '🎰' },
     { id: 'deathtrick', icon: '💀', soon: true },
     { id: 'bad', icon: '💡' },
+    { id: 'revenge', icon: '😠' },
     { id: 'secret', icon: '❔', secret: true },
   ];
   const BY_ID = Object.fromEntries(DEFS.map((d) => [d.id, d]));
