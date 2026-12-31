@@ -5,15 +5,18 @@ const AR={up:'▲',down:'▼',flat:'•'};
 const TOKEN=document.querySelector('meta[name=wtl-token]').content;
 
 
-let LANG='ru';
-try{const l=localStorage.getItem('wtl_lang');if(l==='en'||l==='ru')LANG=l}catch(e){}
+// «Авто» — как в системе: русский (и соседние) → русский, остальное → английский
+const sysLang=()=>/^(ru|be|uk|kk|ky|tg)\b/i.test(navigator.language||'')?'ru':'en';
+let LANGPREF='auto';
+try{const l=localStorage.getItem('wtl_lang');if(l==='en'||l==='ru')LANGPREF=l}catch(e){}
+let LANG=LANGPREF==='auto'?sysLang():LANGPREF;
 const t=(k,...a)=>{let s=(I18N[LANG]&&I18N[LANG][k])??I18N.ru[k]??k;return a.length?s.replace(/%s/g,()=>String(a.shift())):s};
 function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   document.querySelectorAll('[data-tt]').forEach(e=>e.title=t(e.dataset.tt));
   ['#seg-home','#seg-heroes','#seg-set'].forEach(id=>{const el=$(id);if(el)el.querySelectorAll('button').forEach(b=>b.textContent=`${b.dataset.d} ${t('daysShort')}`)});
-  const sl=$('#seg-lang');if(sl)sl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  const sl=$('#seg-lang');if(sl)sl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANGPREF));
   document.documentElement.lang=LANG;
   Music.label();
   if(typeof Profile!=='undefined')Profile.render();
@@ -77,8 +80,9 @@ function setDays(d){S.days=d;try{localStorage.setItem('wtl_days',d)}catch(e){}
 ['#seg-home','#seg-heroes','#seg-set'].forEach(mkSeg);
 
 
-$('#seg-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===LANG)return;
-  LANG=b.dataset.l;try{localStorage.setItem('wtl_lang',LANG)}catch(e){}applyLang()});
+$('#seg-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===LANGPREF)return;
+  LANGPREF=b.dataset.l;LANG=LANGPREF==='auto'?sysLang():LANGPREF;try{localStorage.setItem('wtl_lang',LANGPREF)}catch(e){}applyLang()});
+addEventListener('languagechange',()=>{if(LANGPREF==='auto'&&LANG!==sysLang()){LANG=sysLang();applyLang()}});
 
 
 async function api(url){const r=await fetch(url);const d=await r.json();if(!r.ok)throw Object.assign(new Error(d.error||'Error'),{data:d});return d}
@@ -229,7 +233,7 @@ async function openMod(id){
     <div class="meta">${esc(m.author)}${m.category?' · '+esc(m.category):''}${m.version?' · v'+esc(m.version):''} · ♥ ${fmtN(m.likes)} · 👁 ${fmtN(m.views)}${m.downloads?' · ⬇ '+fmtN(m.downloads):''}<br>${esc(t('added',fmtTs(m.added)))}${m.modified?', '+esc(t('updated',fmtTs(m.modified))):''}</div>
     ${m.text?`<div class="desc">${esc(m.text)}</div>`:''}
     <h3 style="margin-top:14px">${esc(t('filesH3'))}</h3>
-    ${m.files.length?m.files.map((f,i)=>`<div class="frow"><label class="fchk">${multi&&f.url?`<input type="checkbox" class="fsel" value="${i}" onchange="fileSel()">`:''}<span>${esc(f.name)}${have.has(m.id+'|'+f.name)?` <span class="ntag mine" style="color:var(--up)">${esc(t('installedTag'))}</span>`:''}<br><small>${fmtSize(f.size)}${f.downloads?' · ⬇ '+fmtN(f.downloads):''}</small></span></label><div class="row" style="margin:0"><button class="pill" onclick="Inspect.open({id:${m.id},idx:${i}})">${esc(t('insBtn'))}</button><button class="pill pri" onclick="askInstall(${i})">${esc(t('installBtn'))}</button><button class="pill" data-u="${esc(f.url||m.url)}" onclick="openExt(this.dataset.u)">${esc(t('dlBrowser'))}</button></div></div>`).join(''):`<div class="meta">${esc(t('noFiles'))}</div>`}
+    ${m.files.length?m.files.map((f,i)=>`<div class="frow"><label class="fchk">${multi&&f.url?`<input type="checkbox" class="fsel" value="${i}" onchange="fileSel()">`:''}<span>${esc(f.name)}${have.has(m.id+'|'+f.name)?` <span class="ntag mine" style="color:var(--up)">${esc(t('installedTag'))}</span>`:''}<br><small>${fmtSize(f.size)}${f.downloads?' · ⬇ '+fmtN(f.downloads):''}</small></span></label><div class="row" style="margin:0"><button class="pill" onclick="Inspect.open({id:${m.id},idx:${i}})">${esc(t('insBtn'))}</button><button class="pill pri" onclick="askInstall(${i})">${esc(t('installBtn'))}</button>${f.url?`<button class="pill" onclick="Cart.toggle(${i},this)">${esc(t(Cart.has(m.id,f.name)?'cartIn':'cartAdd'))}</button>`:''}<button class="pill" data-u="${esc(f.url||m.url)}" onclick="openExt(this.dataset.u)">${esc(t('dlBrowser'))}</button></div></div>`).join(''):`<div class="meta">${esc(t('noFiles'))}</div>`}
     ${multi?`<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="pill pri" id="inst-sel" disabled onclick="installSelected()">${esc(t('installSel'))}</button><button class="pill" onclick="installAllFiles()">${esc(t('installAll'))}</button></div><div class="meta" style="margin:4px 0 10px">${esc(t('multiHint'))}</div>`:''}
     <div class="row" style="justify-content:flex-start"><button class="pill pri" data-u="${esc(m.url)}" onclick="openExt(this.dataset.u)">${esc(t('openGB'))}</button></div>`;
     $('#mbody .th')?.addEventListener('click',e=>{const t2=e.target.closest('img');if(!t2)return;$('#gmain').src=t2.dataset.f;$('#mbody .th img.on')?.classList.remove('on');t2.classList.add('on')});
@@ -333,15 +337,20 @@ async function doInstall(i){
   catch(e){instError(e.data&&e.data.code,e.message)}
 }
 function instError(code,msg){$('#mbody').innerHTML=`<h2>${esc(CUR?CUR.name:'')}</h2><div class="vac red">${esc(t('instErr'))}${esc(errText(code,msg))}</div><div class="row" style="justify-content:flex-start"><button class="pill" onclick="openMod(${CUR?CUR.id:0})">${esc(t('back'))}</button></div>`}
+// окно всё ещё показывает то, что нарисовал этот опрос? Открыли другой мод или закрыли — опрос молча заканчивается
+const stillShown=mark=>!$('#modal').hidden&&$('#mbody').firstChild===mark;
 async function pollJob(){
+  const job=JOB,mod=CUR;let mark=$('#mbody').firstChild;
   for(;;){
-    let j;try{j=await api('/api/job?id='+JOB)}catch(e){instError(e.data&&e.data.code,e.message);return}
+    let j;try{j=await api('/api/job?id='+job)}catch(e){if(stillShown(mark))instError(e.data&&e.data.code,e.message);return}
+    if(!stillShown(mark)||CUR!==mod)return;
     if(j.stage==='error'){instError(j.code,j.error);return}
     if(j.stage==='done'){renderDone(j.result);if($('#v-settings').classList.contains('on'))loadAddons();return}
     if(j.stage==='choose'){renderChoose(j);return}
     const pct=j.total?Math.round(100*j.done/j.total):(j.stage==='downloading'?3:100);
     const lab={queued:t('pQueued'),downloading:t('pDl')+(j.done?' '+fmtSize(j.done)+(j.total?' / '+fmtSize(j.total):''):''),extracting:t('pExtract'),checking:t('pCheck'),copying:t('pCopy'),patching:t('pPatch')}[j.stage]||'';
     $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="prog"><i style="width:${pct}%"></i></div><div class="meta">${esc(lab)}</div>`;
+    mark=$('#mbody').firstChild;
     await sleep(400);
   }
 }
@@ -356,17 +365,18 @@ function fileSel(){const n=document.querySelectorAll('#mbody .fsel:checked').len
 function installSelected(){askInstallMany([...document.querySelectorAll('#mbody .fsel:checked')].map(x=>+x.value))}
 function installAllFiles(){askInstallMany(CUR.files.map((f,i)=>i).filter(i=>CUR.files[i].url))}
 async function doInstallMany(idx){
-  JOBS=[];
-  $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="meta">${esc(t('pQueued'))}</div>`;
+  const mod=CUR,list=[];JOBS=list;
+  $('#mbody').innerHTML=`<h2>${esc(mod.name)}</h2><div class="meta">${esc(t('pQueued'))}</div>`;
+  const mark=$('#mbody').firstChild;
   for(const i of idx){
-    const f=CUR.files[i];
-    try{const r=await post('/api/mod-install',{id:CUR.id,file:i});JOBS.push({id:r.job,name:f.name})}
-    catch(e){JOBS.push({err:errText(e.data&&e.data.code,e.message),name:f.name})}
+    const f=mod.files[i];
+    try{const r=await post('/api/mod-install',{id:mod.id,file:i});list.push({id:r.job,name:f.name})}
+    catch(e){list.push({err:errText(e.data&&e.data.code,e.message),name:f.name})}
   }
-  pollJobs();
+  if(stillShown(mark)&&JOBS===list)pollJobs();
 }
 async function pollJobs(){
-  const my=++POLLN;
+  const my=++POLLN,mod=CUR;let mark=$('#mbody').firstChild;
   for(;;){
     if(my!==POLLN)return;
     const js=[];
@@ -375,8 +385,8 @@ async function pollJobs(){
       try{js.push({...await api('/api/job?id='+j.id),name:j.name})}
       catch(e){js.push({name:j.name,stage:'error',error:e.message,code:e.data&&e.data.code})}
     }
-    if(my!==POLLN)return;
-    renderJobs(js);
+    if(my!==POLLN||CUR!==mod||!stillShown(mark))return;
+    renderJobs(js);mark=$('#mbody').firstChild;
     if(js.every(j=>j.stage==='done'||j.stage==='error')){if($('#v-settings').classList.contains('on'))loadAddons();return}
     await sleep(400);
   }

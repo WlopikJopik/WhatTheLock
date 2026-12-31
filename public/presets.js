@@ -71,14 +71,52 @@ const Presets = (() => {
   });
 
   const form = () => $('#pr-form');
-  $('#pr-add').addEventListener('click', () => { form().hidden = !form().hidden; if (!form().hidden) $('#pr-name').focus(); });
+
+  // ── выбор модов в пресет: сначала установленные, по запросу — поиск по каталогу ──
+  const chosen = new Map(); // id → название
+  let shown = [];
+  let seq = 0;
+  function paintPick() {
+    $('#pr-pick').innerHTML = shown.map((m) => `<button type="button" data-id="${Number(m.id)}" aria-pressed="${chosen.has(m.id)}">${/^https:\/\//.test(m.image || '') ? `<img src="${esc(m.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span>${esc(m.name)}</span></button>`).join('') || `<div class="meta">${esc(t('presetNone'))}</div>`;
+    $('#pr-chosen').innerHTML = [...chosen].map(([id, name]) => `<button type="button" class="pill sm" data-id="${Number(id)}">${esc(name)} ✕</button>`).join('');
+  }
+  async function loadPick() {
+    const q = $('#pr-q').value.trim();
+    const my = ++seq;
+    $('#pr-pick').innerHTML = `<div class="meta">${esc(t('metaLoading'))}</div>`;
+    let found = [];
+    try {
+      if (q) found = (await api('/api/mods?q=' + encodeURIComponent(q))).items || [];
+      else {
+        const mine = (await api('/api/mods-installed')).items.map((m) => ({ id: m.id, name: m.name, image: m.thumb }));
+        const popular = (await api('/api/mods').catch(() => ({ items: [] }))).items || [];
+        found = [...mine, ...popular];
+      }
+    } catch (e) { if (my === seq) $('#pr-pick').innerHTML = `<div class="err">${esc(errMsg(e))}</div>`; return; }
+    if (my !== seq) return;
+    shown = [...new Map(found.filter((m) => m.id > 0).map((m) => [m.id, m])).values()].slice(0, 40);
+    paintPick();
+  }
+  let typing = 0;
+  $('#pr-q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(loadPick, 350); });
+  const flip = (e) => {
+    const b = e.target.closest('[data-id]');
+    if (!b) return;
+    const id = Number(b.dataset.id);
+    if (chosen.has(id)) chosen.delete(id); else chosen.set(id, (shown.find((m) => m.id === id) || {}).name || String(id));
+    paintPick();
+  };
+  $('#pr-pick').addEventListener('click', flip);
+  $('#pr-chosen').addEventListener('click', flip);
+  $('#pr-add').addEventListener('click', () => { form().hidden = !form().hidden; if (!form().hidden) { $('#pr-name').focus(); loadPick(); } });
   $('#pr-cancel').addEventListener('click', () => { form().hidden = true; $('#pr-msg').textContent = ''; });
   $('#pr-save').addEventListener('click', async () => {
     const msg = $('#pr-msg');
     msg.className = 'meta'; msg.textContent = t('presetChecking');
     $('#pr-save').disabled = true;
     try {
-      await post('/api/preset-add', { name: $('#pr-name').value, author: $('#pr-author').value, mods: $('#pr-mods').value.split(/\n+/) });
+      await post('/api/preset-add', { name: $('#pr-name').value, author: $('#pr-author').value, mods: [...[...chosen.keys()].map(String), ...$('#pr-mods').value.split(/\n+/)].filter(Boolean) });
+      chosen.clear(); $('#pr-q').value = '';
       $('#pr-name').value = ''; $('#pr-author').value = ''; $('#pr-mods').value = '';
       msg.textContent = '';
       form().hidden = true;

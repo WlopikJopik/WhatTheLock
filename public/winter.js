@@ -8,7 +8,7 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', 'material', 'dlmm', 'vscode', 'vscodelight', 'terminal', 'terminalamber', 'claude', 'claudedark', 'nothing', 'nothingglass', 'oil', ...HeroThemes.LIST.map((h) => h.theme)];
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom', 'material', 'dlmm', 'vscode', 'vscodelight', 'terminal', 'terminalamber', 'claude', 'claudedark', 'nothing', 'nothingglass', 'oil', 'steam', ...HeroThemes.LIST.map((h) => h.theme)];
   // «типы»: у темы из общей сетки могут быть свои варианты (первый — сама тема)
   const TYPES = {
     normal: ['normal', 'light', 'winter', 'amoled'],
@@ -20,7 +20,7 @@ const Theme = (() => {
   };
   // эти варианты — то же оформление с другой палитрой (data-variant)
   const VARIANTS = { claudedark: 'claude', vscodelight: 'vscode', terminalamber: 'terminal' };
-  const NO_GLASS = ['dos', 'dosforest', 'deadlock', 'material', 'dlmm', 'vscode', 'vscodelight', 'terminal', 'terminalamber', 'claude', 'claudedark', 'nothing', 'nothingglass', 'oil']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
+  const NO_GLASS = ['dos', 'dosforest', 'deadlock', 'material', 'dlmm', 'vscode', 'vscodelight', 'terminal', 'terminalamber', 'claude', 'claudedark', 'nothing', 'nothingglass', 'oil', 'steam']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
   let glass = false;
   try { glass = localStorage.getItem('wtl_glass') === '1'; } catch (e) {}
   let current = 'normal';

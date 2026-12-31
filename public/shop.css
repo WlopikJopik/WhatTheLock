@@ -1,0 +1,23 @@
+/* корзина, поиск настроек, выбор модов в пресет, карточка «сейчас играет» */
+#dlbtn .cart{font-size:11px;font-weight:700;margin-left:2px}
+#dlbtn .cart:empty{display:none}
+.cart-im{width:56px;height:40px;object-fit:cover;border-radius:8px}
+#set-q{margin-bottom:12px;max-width:420px}
+#v-settings .panel.cat-off.found{display:block!important}
+#set-cats.searching{opacity:.45}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:300px;overflow:auto;margin:10px 0}
+.pick button{display:flex;gap:8px;align-items:center;text-align:left;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font:inherit;font-size:13px}
+.pick button[aria-pressed=true]{border-color:var(--acc1);box-shadow:0 0 0 2px var(--acc1) inset}
+.pick img{width:48px;height:36px;object-fit:cover;border-radius:6px;flex:none}
+.pick span{overflow-wrap:anywhere}
+.chosen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#np{position:fixed;left:96px;top:14px;z-index:55;display:flex;align-items:center;gap:14px;min-width:240px;max-width:380px;padding:10px 20px 10px 10px;border-radius:999px;background:var(--panel,#1b1b1f);border:1px solid var(--line,#ffffff22);color:var(--text,#fff);box-shadow:0 14px 40px #0009;transform:translateY(-140%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .45s}
+#np.show{transform:none;opacity:1;visibility:visible}
+.np-disc{width:58px;height:58px;flex:none;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 3px);display:grid;place-items:center;animation:np-spin 4s linear infinite;position:relative}
+.np-disc img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.np-disc::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#ddd}
+.np-text{min-width:0}
+.np-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-text small{color:var(--mut,#aaa)}
+@keyframes np-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.np-disc{animation:none}#np{transition:none}}

@@ -105,7 +105,7 @@ const Music = (() => {
   }
 
   function label() {
-    nameEl.textContent = fileName || t('noTrack');
+    nameEl.textContent = fileName ? Tracks.info(fileName).title : t('noTrack');
     nameEl.title = nameEl.textContent;
   }
 
@@ -129,6 +129,12 @@ const Music = (() => {
     cover(tracks[track]);
     mediaSession();
     sync();
+    if (volume && playing) announce(tracks[track]);
+  }
+
+  function announce(tr) {
+    const q = new URLSearchParams((tr.url || '').split('?')[1] || '');
+    dispatchEvent(new CustomEvent('wtl-track', { detail: { name: tr.name, hero: Boolean(HeroThemes.byTheme(q.get('theme'))), cover: '' } }));
   }
 
   // обложка рядом с названием и в системной плашке
@@ -145,7 +151,7 @@ const Music = (() => {
   function mediaSession(art) {
     if (!('mediaSession' in navigator)) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: fileName.replace(/\.[^.]+$/, ''), artist: 'WhatTheLock', ...(art && { artwork: [{ src: art }] }) });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: Tracks.info(fileName).title, artist: 'WhatTheLock', ...(art && { artwork: [{ src: art }] }) });
       navigator.mediaSession.setActionHandler('previoustrack', prev);
       navigator.mediaSession.setActionHandler('nexttrack', next);
     } catch (e) {}
@@ -265,6 +271,7 @@ const Music = (() => {
       terminal: ['#c8ffb8', '#4af626', '#17660a', '#4af626'], claude: ['#e8a58c', '#c96442', '#8a3f26', '#c96442'], claudedark: ['#f0b9a3', '#d97757', '#8a3f26', '#d97757'],
       vscodelight: ['#9cdcfe', '#007acc', '#0b4f7a', '#007acc'], terminalamber: ['#ffe2a0', '#ffb000', '#7a5400', '#ffb000'],
       nothing: ['#ffffff', '#f2f2f2', '#d71921', '#ffffff'], nothingglass: ['#ffffff', '#e8e8f0', '#d71921', '#ffffff'],
+      steam: ['#c7e8ff', '#66c0f4', '#2a5f85', '#66c0f4'],
       oil: ['#54d6c4', '#b18cff', '#ff8fb4', '#b18cff'],
       material: ['--m3p', '--m3p', '--m3c', '--m3p'].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#d0bcff'),
     }[Theme.name] || HeroThemes.byTheme(Theme.name)?.eq || (Theme.name === 'custom' ? customPal() : ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6']);
@@ -346,10 +353,18 @@ const Music = (() => {
     const total = items.reduce((s, x) => s + x.size, 0);
     body.innerHTML = items.length
       ? `<p class="meta" style="margin:0 0 10px">${esc(t('songsText', items.length, fmtMb(total)))}</p>
-         <div class="slist">${items.map((x, i) => `<label class="srow2"><input type="checkbox" data-n="${i}" ${x.installed ? '' : 'checked'}><span>${esc(x.name.replace(/\.[^.]+$/, ''))}</span><small>${x.installed ? esc(t('songsHave')) : fmtMb(x.size)}</small></label>`).join('')}</div>`
+         <div class="slist">${grouped(items)}</div>`
       : `<p class="meta">${esc(t('songsNone'))}</p>`;
     box._items = items;
     box.querySelector('#songs-add').hidden = !items.length;
+  }
+  // встроенные песни по разделам; номер data-n остаётся номером в общем списке
+  function grouped(items) {
+    const row = (x, i) => `<label class="srow2"><input type="checkbox" data-n="${i}" ${x.installed ? '' : 'checked'}><span>${esc(Tracks.info(x.name).title)}</span><small>${x.installed ? esc(t('songsHave')) : fmtMb(x.size)}</small></label>`;
+    return [...Tracks.CATS, null].map((c) => {
+      const rows = items.map((x, i) => (Tracks.info(x.name).cat === c ? row(x, i) : '')).join('');
+      return rows && `<h4 style="margin:12px 0 4px">${esc(c ? c[LANG] : '…')}</h4>${rows}`;
+    }).join('');
   }
   async function installSongs() {
     const box = modal();

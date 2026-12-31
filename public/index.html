@@ -4,7 +4,7 @@
 <script src="customtheme.js"></script>
 <script src="herothemes.js"></script>
 <script>try{var u=navigator.userAgent;document.documentElement.dataset.os=/Linux/.test(u)&&!/Android/.test(u)?"linux":/Windows/.test(u)?"win":/Mac/.test(u)?"mac":"other"}catch(e){}</script>
-<script>try{var th=localStorage.getItem("wtl_theme"),hr=HeroThemes.byTheme(th);if(hr){document.documentElement.dataset.theme="hero";document.documentElement.dataset.hero=hr.id}var v={claudedark:"claude",vscodelight:"vscode",terminalamber:"terminal"}[th];if(v){document.documentElement.dataset.theme=v;document.documentElement.dataset.variant=th}if(["light","deadlock","winter","custom","amoled","space","dos","material","dlmm","vscode","terminal","claude","nothing","nothingglass","oil"].indexOf(th)>-1){document.documentElement.dataset.theme=th;if(th==="custom")CustomTheme.apply(CustomTheme.load())}if(localStorage.getItem("wtl_glass")==="1"&&(hr||["normal","light","winter","custom","amoled"].indexOf(th||"normal")>-1))document.documentElement.dataset.glass="1"}catch(e){}</script>
+<script>try{var th=localStorage.getItem("wtl_theme"),hr=HeroThemes.byTheme(th);if(hr){document.documentElement.dataset.theme="hero";document.documentElement.dataset.hero=hr.id}var v={claudedark:"claude",vscodelight:"vscode",terminalamber:"terminal"}[th];if(v){document.documentElement.dataset.theme=v;document.documentElement.dataset.variant=th}if(["light","deadlock","winter","custom","amoled","space","dos","material","dlmm","vscode","terminal","claude","nothing","nothingglass","oil","steam"].indexOf(th)>-1){document.documentElement.dataset.theme=th;if(th==="custom")CustomTheme.apply(CustomTheme.load())}if(localStorage.getItem("wtl_glass")==="1"&&(hr||["normal","light","winter","custom","amoled"].indexOf(th||"normal")>-1))document.documentElement.dataset.glass="1"}catch(e){}</script>
 <title>WhatTheLock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:wght@400;600&family=Doto:wght@700;900&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
 <link href="newthemes.css" rel="stylesheet">
 <link href="rings.css" rel="stylesheet">
 <link href="motion.css" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
 </head><body>
 <canvas id="forest" aria-hidden="true"></canvas><video id="forestv" muted loop playsinline preload="none" aria-hidden="true"></video><div id="forestlogo" aria-hidden="true">WTL</div><canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -48,7 +49,7 @@
       <div class="nav" data-v="custom"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path class="acc" d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="#7d768f" stroke-width="2" stroke-linecap="round"/><circle class="acc" cx="15" cy="7" r="2.4" fill="#7d768f" stroke="#7d768f" stroke-width="1.2"/><circle class="acc" cx="9" cy="17" r="2.4" fill="#7d768f" stroke="#7d768f" stroke-width="1.2"/></svg><span data-i18n="nav_custom">Конструктор</span></div>
       <div id="x-wside"></div>
       <div class="grow"></div>
-      <button type="button" class="srow" id="dlbtn" data-tt="dlTab"><span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><b class="cnt"></b></span><span class="lbl" data-i18n="dlTab">Загрузки</span></button>
+      <button type="button" class="srow" id="dlbtn" data-tt="dlTab"><span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><b class="cnt"></b></span><span class="lbl" data-i18n="dlTab">Загрузки</span><span class="cart"></span></button>
       <button type="button" class="srow tourrow" data-tour><span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3 2.5 9 2.5 12 0v-5.500"/></svg></span><span class="lbl" data-i18n="tourBtn">Обучение</span></button>
       <button type="button" class="srow" id="gamebtn"><span class="dot"><span class="ic"></span></span><span class="lbl"></span></button>
       <button type="button" class="srow" id="apidot" data-tt="pDot"><span class="dot"><i></i></span><span class="lbl">Профиль</span></button>
@@ -125,10 +126,13 @@
             <div class="row" style="margin:0"><button type="button" class="pill pri" id="pr-add" data-i18n="presetAdd">＋ Свой пресет</button></div></div>
           <div class="panel" id="pr-form" hidden>
             <h3 data-i18n="presetNewH">Новый пресет</h3>
-            <div class="note" data-i18n="presetNewNote" style="margin:8px 0 12px">Вставь ссылки на моды с GameBanana (по одной на строку). При установке скачаются все файлы с каждой страницы.</div>
+            <div class="note" data-i18n="presetNewNote" style="margin:8px 0 12px">Отметь моды в списке. При установке скачаются все файлы с каждой выбранной страницы.</div>
             <div class="setrow"><span data-i18n="presetName">Название</span><div class="search" style="width:280px"><input id="pr-name" maxlength="60" autocomplete="off"></div></div>
             <div class="setrow"><span data-i18n="presetAuthor">Автор (необязательно)</span><div class="search" style="width:280px"><input id="pr-author" maxlength="40" autocomplete="off"></div></div>
-            <textarea id="pr-mods" class="prarea" rows="4" spellcheck="false" placeholder="https://gamebanana.com/mods/745600"></textarea>
+            <div class="search" style="max-width:420px;margin-top:10px"><input id="pr-q" type="search" data-i18n-ph="presetSearch" placeholder="Найти мод на GameBanana" autocomplete="off"></div>
+            <div class="chosen" id="pr-chosen"></div>
+            <div class="pick" id="pr-pick"></div>
+            <details><summary class="meta" data-i18n="presetLinks">Или вставить ссылки</summary><textarea id="pr-mods" class="prarea" rows="3" spellcheck="false" placeholder="https://gamebanana.com/mods/745600"></textarea></details>
             <div class="row" style="justify-content:flex-start;gap:8px;margin-top:10px"><button type="button" class="pill pri" id="pr-save" data-i18n="presetSave">Сохранить пресет</button><button type="button" class="pill" id="pr-cancel" data-i18n="presetCancel">Отмена</button><span class="meta" id="pr-msg" style="margin:0"></span></div>
           </div>
           <div class="pgrid" id="pr-list"></div>
@@ -182,7 +186,7 @@
 
       <section class="view" id="v-downloads"><div class="page">
         <h2 data-i18n="dlTab">Загрузки</h2><p class="sub" data-i18n="dlSub" style="margin:0 0 12px">Аддоны, которые скачиваются и устанавливаются прямо сейчас</p>
-        <div id="dl-out"></div>
+        <div id="cart-out"></div><div id="dl-out"></div>
       </div></section>
 
       <section class="view" id="v-profile"><div class="page">
@@ -196,7 +200,9 @@
       </div></section>
       <section class="view" id="v-settings"><div class="page">
         <h2 data-i18n="setH2">Настройки</h2><p class="sub" data-i18n="setSub">WhatTheLock · данные из deadlock-api.com (патчноуты форума и Steam, статистика матчей)</p>
-        <div class="seg" id="set-cats" role="tablist"><button type="button" role="tab" data-c="look" data-i18n="cat_look">Оформление</button><button type="button" role="tab" data-c="general" data-i18n="cat_general">Общие</button><button type="button" role="tab" data-c="link" data-i18n="cat_link">Связь</button><button type="button" role="tab" data-c="game" data-i18n="cat_game">Игра</button><button type="button" role="tab" data-c="app" data-i18n="cat_app">Приложение</button></div>
+        <div class="search" id="set-q"><input type="search" data-i18n-ph="setSearch" placeholder="Поиск по настройкам" autocomplete="off" aria-label="Поиск по настройкам"></div>
+<div class="meta" id="set-none" data-i18n="setNone" hidden>Ничего не нашлось</div>
+<div class="seg" id="set-cats" role="tablist"><button type="button" role="tab" data-c="look" data-i18n="cat_look">Оформление</button><button type="button" role="tab" data-c="general" data-i18n="cat_general">Общие</button><button type="button" role="tab" data-c="link" data-i18n="cat_link">Связь</button><button type="button" role="tab" data-c="game" data-i18n="cat_game">Игра</button><button type="button" role="tab" data-c="app" data-i18n="cat_app">Приложение</button></div>
         <div class="panel" data-cat="look" id="theme-panel">
           <h3 data-i18n="themeLbl">Тема</h3>
           <div class="meta" data-i18n="themeSub2" style="margin:2px 0 0">Выбери оформление лаунчера или собери своё</div>
@@ -212,6 +218,7 @@
             <button type="button" class="tcard" data-theme-btn="claude"><span class="sw3" style="background:#f5f4ed"><i style="background:#c96442"></i><b style="background:#29261b"></b></span><span>Claude</span></button>
             <button type="button" class="tcard" data-theme-btn="nothing"><span class="sw3" style="background:#000000"><i style="background:#d71921"></i><b style="background:#f2f2f2"></b></span><span>Nothing</span></button>
             <button type="button" class="tcard" data-theme-btn="oil"><span class="sw3" style="background:#07070a"><i style="background:#b18cff"></i><b style="background:#19c6b0"></b></span><span>Oil</span></button>
+            <button type="button" class="tcard" data-theme-btn="steam"><span class="sw3" style="background:#1b2838"><i style="background:#66c0f4"></i><b style="background:#2a475e"></b></span><span>Steam</span></button>
           </div>
           <div id="m3-opts" hidden>
             <div class="meta" data-i18n="m3Sub" style="margin:12px 0 6px">Цвет Material 3</div>
@@ -345,7 +352,7 @@
           <div class="setrow"><div><span data-i18n="songsBtn">Встроенные песни</span><small data-i18n="songsBtnSub">Плейлист из Deadlock</small></div><button class="pill" type="button" onclick="Music.offer()"><span data-i18n="songsAdd">Добавить</span></button></div>
           <div class="setrow"><div><span data-i18n="tourLbl">Обучение по лаунчеру</span><small data-i18n="tourSub">Короткий показ всех вкладок и кнопок</small></div><button class="pill" type="button" data-tour><span data-i18n="tourStart">Пройти</span></button></div>
           <div class="setrow"><div><span data-i18n="periodLbl">Период статистики</span><small data-i18n="periodSub">Для винрейта и пикрейта</small></div><div class="seg" id="seg-set"></div></div>
-          <div class="setrow"><div><span data-i18n="langLbl">Язык</span><small>Language / Язык интерфейса</small></div><div class="seg" id="seg-lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
+          <div class="setrow"><div><span data-i18n="langLbl">Язык</span><small>Language / Язык интерфейса</small></div><div class="seg" id="seg-lang"><button data-l="auto" data-i18n="langAuto">Авто</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
           <div class="setrow"><div><span data-i18n="nsfwLbl">Показывать 18+ моды</span><small data-i18n="nsfwSub">Моды с пометкой для взрослых в разделе Mods по умолчанию скрыты</small></div><button class="sw" id="sw-nsfw" type="button" aria-pressed="false"></button></div>
           <div class="setrow"><div><span data-i18n="animeLbl">Показывать аниме-скины</span><small data-i18n="animeSub">Фильтр по ключевым словам в названии; по умолчанию скрыты</small></div><button class="sw" id="sw-anime" type="button" aria-pressed="false"></button></div>
           <div class="setrow"><div><span data-i18n="cacheLbl">Кэш данных</span><small data-i18n="cacheSub">Патчноуты — 5 мин, статистика — 10 мин</small></div><button class="pill" onclick="refreshAll()"><span data-i18n="refreshNow">Обновить сейчас</span></button></div>
@@ -407,10 +414,12 @@
 <script src="rings.js"></script>
 <script src="music.js"></script>
 <script src="tldr.js"></script>
+<script src="tracks.js"></script>
 <script src="app.js"></script>
 <script src="builds.js"></script>
 <script src="fps.js"></script>
 <script src="downloads.js"></script>
+<script src="cart.js"></script>
 <script src="profile.js"></script>
 <script src="favs.js"></script>
 <script src="news.js"></script>
@@ -443,6 +452,7 @@
 <script src="phoneui.js"></script>
 <script src="tgui.js"></script>
 <script src="settingscat.js"></script>
+<script src="nowplaying.js"></script>
 <script src="linkui.js"></script>
 <script src="replay.js"></script>
 <script src="inspect.js"></script>

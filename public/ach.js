@@ -45,13 +45,15 @@ const Ach = (() => {
 
   // ── всплывающая плашка ──
   function pop() {
-    if (showing || !queue.length) return;
+    // в трее плашку не показываем: дождёмся, пока окно откроют
+    if (showing || !queue.length || document.hidden) return;
     showing = true;
     const d = queue.shift();
     let el = $('#ach-toast');
     if (!el) { el = document.createElement('div'); el.id = 'ach-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
     el.innerHTML = `<span class="ai">${d.icon}</span><div><small>${esc(t('achGot'))}</small><b>${esc(t('ach_' + d.id))}</b></div>`;
-    requestAnimationFrame(() => el.classList.add('show'));
+    void el.offsetWidth; // без requestAnimationFrame: в скрытом окне он срабатывал после таймера, и плашка зависала
+    el.classList.add('show');
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => { showing = false; pop(); }, 500); }, 5200);
   }
 
@@ -134,6 +136,7 @@ const Ach = (() => {
   }
 
   addEventListener('wtl-ach', (e) => unlock(e.detail));
+  document.addEventListener('visibilitychange', pop);
   addEventListener('wtl-mod-install', () => unlock('nocustom'));
   addEventListener('wtl-theme', themeSeen);
 
