@@ -28,9 +28,12 @@ test('Mod Link: привязка по коду, предложение, отка
       p.send([id, mod, fn, args]);
     }) };
   };
-  const base = 49000 + (process.pid % 500) * 2;
-  const a = peer('a', base);
-  const b = peer('b', base + 1);
+  // порты берём у системы: на Windows часть диапазона зарезервирована и не открывается
+  const freePort = () => new Promise((resolve) => {
+    const s = require('net').createServer().listen(0, '0.0.0.0', () => { const { port } = s.address(); s.close(() => resolve(port)); });
+  });
+  const a = peer('a', await freePort());
+  const b = peer('b', await freePort());
   t.after(() => { a.p.kill(); b.p.kill(); fs.rmSync(tmp, { recursive: true, force: true }); });
 
   await a.run('phone', 'linkSet', true);
@@ -38,7 +41,8 @@ test('Mod Link: привязка по коду, предложение, отка
   const { code } = await a.run('phone', 'linkCode');
   // порт друга по умолчанию совпадает с нашим, здесь он задан явно
   const joined = await b.run('phone', 'linkConnect', '127.0.0.1:' + a.port, code);
-  assert.equal(joined.peers.length, 1, joined.error);
+  assert.equal(joined.error, undefined);
+  assert.equal(joined.peers.length, 1);
   assert.equal((await a.run('phone', 'linkStatus')).peers.length, 1);
 
   await a.run('link', 'installed', { id: 7, idx: 0, name: 'Asbest Rem' });
