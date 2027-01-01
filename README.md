@@ -47,7 +47,7 @@ flatpak install --user WTL-Linux.flatpak
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
-Первая команда нужна один раз: из Flathub ставится среда для запуска. Дальше лаунчер есть в меню приложений и обновляется сам.
+Дальше лаунчер есть в меню приложений и обновляется сам.
 
 Чтобы видеть запущенный Deadlock, лаунчеру разрешено выполнять команды вне песочницы Flatpak.
 
