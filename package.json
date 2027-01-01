@@ -13,8 +13,7 @@
     "web": "node server.js",
     "test": "node --test test/*.test.js",
     "build": "electron-builder --win nsis --publish never",
-    "build:linux": "electron-builder --linux AppImage deb pacman rpm --publish never",
-    "build:linux:deb": "electron-builder --linux deb --publish never"
+    "build:linux": "electron-builder --linux flatpak --publish never"
   },
   "build": {
     "appId": "app.whatthelock",
@@ -98,25 +97,7 @@
       "executableName": "whatthelock",
       "target": [
         {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "deb",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "pacman",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "rpm",
+          "target": "flatpak",
           "arch": [
             "x64"
           ]
@@ -130,49 +111,29 @@
           "Keywords": "deadlock;valve;mods;"
         }
       },
-      "syncDesktopName": true
+      "syncDesktopName": true,
+      "appId": "io.github.wlopikjopik.WhatTheLock"
     },
-    "appImage": {
-      "artifactName": "WTL-Linux.AppImage"
-    },
-    "deb": {
-      "depends": [
-        "libgtk-3-0",
-        "libnotify4",
-        "libnss3",
-        "libxss1",
-        "libxtst6",
-        "xdg-utils",
-        "libatspi2.0-0",
-        "libuuid1",
-        "libsecret-1-0"
-      ]
-    },
-    "pacman": {
-      "depends": [
-        "gtk3",
-        "libnotify",
-        "nss",
-        "libxss",
-        "libxtst",
-        "xdg-utils",
-        "at-spi2-core",
-        "util-linux-libs",
-        "libsecret"
-      ],
-      "artifactName": "WTL-Linux.pkg.tar.zst"
-    },
-    "rpm": {
-      "depends": [
-        "gtk3",
-        "libnotify",
-        "nss",
-        "libXScrnSaver",
-        "libXtst",
-        "xdg-utils",
-        "at-spi2-core",
-        "libuuid",
-        "libsecret"
+    "flatpak": {
+      "artifactName": "WTL-Linux.flatpak",
+      "runtimeVersion": "24.08",
+      "baseVersion": "24.08",
+      "finishArgs": [
+        "--socket=wayland",
+        "--socket=x11",
+        "--share=ipc",
+        "--device=dri",
+        "--socket=pulseaudio",
+        "--share=network",
+        "--filesystem=home",
+        "--filesystem=/mnt",
+        "--filesystem=/media",
+        "--filesystem=/run/media",
+        "--filesystem=xdg-run/discord-ipc-0",
+        "--filesystem=xdg-run/app/com.discordapp.Discord:create",
+        "--talk-name=org.freedesktop.Notifications",
+        "--talk-name=org.kde.StatusNotifierWatcher",
+        "--talk-name=org.freedesktop.Flatpak"
       ]
     }
   },

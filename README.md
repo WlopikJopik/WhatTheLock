@@ -33,16 +33,19 @@ WhatTheLock — маленькая программа для Windows и Linux, �
 
 ### Linux
 
-Скачай со страницы [Releases](../../releases/latest) файл под свою систему:
+Скачай со страницы [Releases](../../releases/latest) файл **`WTL-Linux.flatpak`** и выполни в папке с ним:
 
-| Система | Файл |
-| --- | --- |
-| Любая, без установки | `WTL-Linux.AppImage` |
-| Debian, Ubuntu | `WTL-Linux.deb` |
-| Arch | `WTL-Linux.pkg.tar.zst` |
-| Fedora, openSUSE | `WTL-Linux.rpm` |
+```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user ./WTL-Linux.flatpak
+flatpak run io.github.wlopikjopik.WhatTheLock
+```
 
-Лаунчер обновляется сам: AppImage заменяет свой файл, а пакеты открываются установщиком системы.
+Первая команда нужна один раз: из Flathub ставится среда для запуска. Дальше лаунчер есть в меню приложений и обновляется сам.
+
+Чтобы видеть запущенный Deadlock, лаунчеру разрешено выполнять команды вне песочницы Flatpak.
+
+Раньше стоял AppImage или пакет? Удали его и поставь Flatpak: настройки и моды останутся.
 
 ## Что умеет
 

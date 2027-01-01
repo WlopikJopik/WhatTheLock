@@ -50,22 +50,24 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm test
-      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools zstd rpm  # нужны для пакетов Arch и Fedora
-      - run: npm run build:linux  # dist/WTL-Linux.AppImage , dist/WTL-Linux.deb , dist/WTL-Linux.pkg.tar.zst и dist/WTL-Linux.rpm
+      - name: Flatpak и Flathub
+        run: |
+          sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - run: npm run build:linux  # dist/WTL-Linux.flatpak
+      - name: Пакет ставится и проходит проверку обновления
+        run: |
+          head -c 16 dist/WTL-Linux.flatpak | od -c
+          node -e "process.exit(require('./lib/updater').looksLike('dist/WTL-Linux.flatpak', 'WTL-Linux.flatpak') ? 0 : 1)"
+          flatpak install --user -y ./dist/WTL-Linux.flatpak
+          flatpak info io.github.wlopikjopik.WhatTheLock
       - uses: actions/upload-artifact@v4
         with:
           name: WTL-Linux
-          path: |
-            dist/WTL-Linux.AppImage
-            dist/WTL-Linux.deb
-            dist/WTL-Linux.pkg.tar.zst
-            dist/WTL-Linux.rpm
+          path: dist/WTL-Linux.flatpak
       - name: Релиз на GitHub
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/WTL-Linux.AppImage
-            dist/WTL-Linux.deb
-            dist/WTL-Linux.pkg.tar.zst
-            dist/WTL-Linux.rpm
+            dist/WTL-Linux.flatpak

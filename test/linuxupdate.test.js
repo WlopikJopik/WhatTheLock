@@ -21,6 +21,12 @@ test('Linux: формат обновления выбирается по сис�
   assert.equal(pickLinuxAsset({ WTL_FORMAT: 'rpm' }, only('/usr/bin/dpkg')), 'WTL-Linux.rpm');
 });
 
+test('Flatpak обновляется файлом .flatpak и видит игру командой на самой системе', () => {
+  assert.equal(pickLinuxAsset({ FLATPAK_ID: 'io.github.x.Y' }, only('/usr/bin/pacman')), 'WTL-Linux.flatpak');
+  const { parseHostPs } = require('../lib/game');
+  assert.deepEqual(parseHostPs('12\tMainThrd\tZ:\\home\\u\\Deadlock\\game\\bin\\win64\\deadlock.exe\n13\tbash\t/bin/bash\n'), [12]);
+});
+
 test('скачанный файл проверяется по первым байтам', () => {
   const mk = (n, bytes) => { const f = path.join(tmp, n); fs.writeFileSync(f, Buffer.from([...bytes, 0, 0, 0, 0])); return f; };
   assert.equal(looksLike(mk('a.AppImage', [0x7f, 0x45, 0x4c, 0x46]), 'WTL-Linux.AppImage'), true);
