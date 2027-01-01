@@ -36,9 +36,15 @@ WhatTheLock — маленькая программа для Windows и Linux, �
 Скачай со страницы [Releases](../../releases/latest) файл **`WTL-Linux.flatpak`** и выполни в папке с ним:
 
 ```bash
+flatpak install --user WTL-Linux.flatpak
+```
+
+Запуск: из меню приложений или `flatpak run io.github.wlopikjopik.WhatTheLock`.
+
+Если установка ругается, что не найден runtime, один раз подключи Flathub и повтори:
+
+```bash
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user ./WTL-Linux.flatpak
-flatpak run io.github.wlopikjopik.WhatTheLock
 ```
 
 Первая команда нужна один раз: из Flathub ставится среда для запуска. Дальше лаунчер есть в меню приложений и обновляется сам.
